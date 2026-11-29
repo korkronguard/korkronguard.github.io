@@ -245,6 +245,10 @@
   .tenets h4 { font-family: "Cinzel", Georgia, serif; font-size: 19px; color: var(--blood-deep); margin: 2px 0 4px; letter-spacing: .03em; }
   .tenets p { margin: 0 0 4px; }
   .ooc-line { font-size: 15px; color: var(--ink-soft); }
+  .loot { max-width: 700px; margin: 34px auto 0; }
+  .loot h3 { text-align: center; }
+  .loot-rules { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+  .loot-rules li::marker { color: var(--blood); }
   .ooc-line::before { content: "OOC"; font-family: "Cinzel", Georgia, serif; font-size: 10px; letter-spacing: .2em; margin-right: 8px; padding: 1px 5px; border: 1px solid rgba(91, 59, 34, .5); vertical-align: 2px; }
 
   .rite { margin: 0 auto 30px; max-width: 700px; }
