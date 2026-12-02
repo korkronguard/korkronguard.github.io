@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-02T16:27:01.000Z",
+  "updated": "2026-12-02T16:37:16.000Z",
   "realm": null,
   "events": [
     {
@@ -11,10 +11,58 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
+      "title": "UBRS Again!",
+      "date": "2026-12-02",
+      "time": "20:30",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Weekly dungeons quest",
+      "date": "2026-12-03",
+      "time": "19:30",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Level 40ish Dungeons",
+      "date": "2026-12-03",
+      "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Pre-Raid Release Guild Meeting",
+      "date": "2026-12-04",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Onyxia Attunement Part 1",
+      "date": "2026-12-05",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
       "title": "Stranglethorn Fishing Extravaganza",
       "date": "2026-12-06",
       "pillar": "server",
       "notes": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can! Will you be the master fisherman who catches forty fish first and wins the grand prize?",
+      "source": "game"
+    },
+    {
+      "title": "Onyxia Attunement Part 2",
+      "date": "2026-12-06",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
       "source": "game"
     },
     {
