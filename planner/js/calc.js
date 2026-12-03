@@ -2500,7 +2500,7 @@
 
   const mobDps = (L) => Math.max(Math.min(L - 4, 21), 0.014 * L * L + 0.35 * L);
   const MOB_SWING = 2;
-  const BOSS_SWING = [[32, 2.9], [60, 6.9]];
+  const BOSS_SWING = [[32, 2.9], [60, 7.6]];
   function bossSwing(L) {
     const [[l0, r0], [l1, r1]] = BOSS_SWING;
     return (r0 + ((r1 - r0) * Math.min(l1 - l0, Math.max(0, L - l0))) / (l1 - l0)) * mobDps(L) * MOB_SWING;
@@ -2793,7 +2793,8 @@
         ["base health", "your class's health at your level before any Stamina", FROM.files("the BaseHp table, by class and level")],
         ["1 per Stamina up to 20", "the first 20 points of Stamina add 1 health each",
           FROM.checked("the owner's Orc Warrior had exactly this health at levels 2 to 6")],
-        [`${perSta} per Stamina above 20`, "each point of Stamina after the first 20", FROM.files("the HpPerSta table")],
+        [`${perSta} per Stamina above 20`, "each point of Stamina after the first 20",
+          FROM.checked("every guild snapshot since Blizzard's hotfix of Dec 1, 2026 (10 before it; the game's HpPerSta table still says 10)")],
       ] });
     if (cls.power === 0) {
       out.push({ name: "Mana", game: "mana", digits: 0, expr: "baseMana + min(int, 20) + max(0, int - 20) * 15",

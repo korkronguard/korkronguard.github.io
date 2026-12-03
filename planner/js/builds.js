@@ -211,8 +211,8 @@
       ? "Solo builds are for questing alone as that spec. The order comes from the planner's math: at each level the next " +
         "point goes where you'd level fastest, counting both how quickly you kill a same-level mob and how long you then eat " +
         "and drink (so damage, survival and mana savings all count), with no group buffs and the gear you'd have at that level. " +
-        "You go down your main tree first and take its 31-point talent at 40. Mob health and damage and food and drink rates " +
-        "come from Classic (they aren't in Forever's files). Points the math can't measure (pets, utility, procs) say so and " +
+        "You go down your main tree first and take its 31-point talent at 40. Mob health and damage are checked against the " +
+        "guild's combat logs; food and drink rates are Classic's, plus the 25% Forever added on Dec 1. Points the math can't measure (pets, utility, procs) say so and " +
         "are placed by row."
       : path === "pvp"
         ? "PvP builds are for fighting players: world PvP while you level, battlegrounds at 60. They take the crowd control, " +
