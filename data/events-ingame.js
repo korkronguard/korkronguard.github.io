@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-03T14:12:46.000Z",
+  "updated": "2026-12-04T00:01:33.000Z",
   "realm": null,
   "events": [
     {
@@ -8,14 +8,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-08",
       "pillar": "server",
       "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
-      "source": "game"
-    },
-    {
-      "title": "UBRS Again!",
-      "date": "2026-12-02",
-      "time": "20:30",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
