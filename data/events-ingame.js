@@ -11,14 +11,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "Level 40ish Dungeons",
-      "date": "2026-12-03",
-      "time": "20:00",
-      "hours": 2,
-      "pillar": "hearth",
-      "source": "game"
-    },
-    {
       "title": "Pre-Raid Release Guild Meeting",
       "date": "2026-12-04",
       "time": "22:10",
