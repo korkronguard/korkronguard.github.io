@@ -37,6 +37,7 @@
   const INT_PER_SPELL_CRIT = { MAGE: 59.5, PRIEST: 59.2, WARLOCK: 60.6, DRUID: 60, SHAMAN: 59.2, PALADIN: 54 };
   const BASE_SPELL_CRIT = { MAGE: 0.2, PRIEST: 0.8, WARLOCK: 1.7, DRUID: 1.8, SHAMAN: 2.3, PALADIN: 0 };
   const BASE_AVOID = { WARRIOR: { parry: 5, parryFrom: 6, block: 5 } };
+  const NO_PARRY = ["DRUID", "MAGE", "PRIEST", "WARLOCK"];
   const perLevel = (at60, level) => at60 * Math.max(10, level) / 60;
 
   function estimateBase(cls, race, level) {
@@ -71,6 +72,11 @@
     const at60 = AGI_PER_CRIT[cls] || 20;
     const m = KP.measured.agiPerCrit[cls];
     return m ? byLevel(m, level, at60, (first) => m[first]) : perLevel(at60, level);
+  }
+  function agiPerDodge(cls, level) {
+    if (KP.measured.agiPerCrit[cls]) return agiPerCrit(cls, level);
+    const m = KP.measured.agiPerDodge[cls];
+    return m ? byLevel(m, level, AGI_PER_CRIT[cls] || 20, (first) => m[first]) : null;
   }
 
   const AP_DUMMY = { Bloodthirst: 1, "Victory Rush": 2 };
@@ -480,6 +486,8 @@
       attrBase[k] = whole(base[k] * (1 + tal.statPct[k] / 100));
     }
     const agiRatio = agiPerCrit(cls.token, lvl);
+    const dodgeRatio = agiPerDodge(cls.token, lvl);
+    const noParry = NO_PARRY.includes(cls.token);
     const intRatio = INT_PER_SPELL_CRIT[cls.token] ? perLevel(INT_PER_SPELL_CRIT[cls.token], lvl) : 0;
     const userCrit = ctx.base && ctx.base.crit, userSpell = ctx.base && ctx.base.spellCrit;
     const critFromStats = userCrit ? userCrit + (attr.agility - attrBase.agility) / agiRatio
@@ -531,8 +539,9 @@
       armor: whole(itemArmor * (1 + tal.armorPct / 100 + (form ? form.armorPct : 0) / 100)) + g("bonusArmor") + attr.agility * 2 + fromStats.armor +
         (form ? talentNumber(ctx, "Thick Hide", /gain (\d+) additional base Armor per level/) * lvl : 0),
       defense: g("defense") / per("defense") + tal.defense,
-      dodge: g("dodge") / per("dodge") + tal.dodge + (KP.measured.agiPerCrit[cls.token] ? attr.agility / agiRatio : 0),
-      parry: g("parry") / per("parry") + tal.parry + (lvl >= (baseAvoid.parryFrom || 1) ? baseAvoid.parry || 0 : 0),
+      dodge: g("dodge") / per("dodge") + tal.dodge + (dodgeRatio ? attr.agility / dodgeRatio : 0),
+      parry: noParry ? 0 : g("parry") / per("parry") + tal.parry + (lvl >= (baseAvoid.parryFrom || 1) ? baseAvoid.parry || 0 : 0),
+      noParry, halfAvoidance: cls.token === "DRUID",
       block: g("block") / per("block") + tal.block + (shield ? baseAvoid.block || 0 : 0),
       blockValue: shieldItem ? Math.max(0, Math.floor(g("blockValue") + (shieldItem.block || 0) + attr.strength / 20 - 1)) : g("blockValue"),
       health: whole((rules.baseHealth[cls.token][lvl - 1] + healthFromStamina + g("health") +
@@ -2482,7 +2491,7 @@
   const BASE_MISS = 0.05;
   function swingOutcomes(S) {
     const d = Math.max(0, S.defense) * 0.0004;
-    return { miss: BASE_MISS + d, dodge: S.dodge / 100 + d, parry: S.parry / 100 + d, block: S.shield ? S.block / 100 + d : 0 };
+    return { miss: BASE_MISS + d, dodge: S.dodge / 100 + d, parry: S.noParry ? 0 : S.parry / 100 + d, block: S.shield ? S.block / 100 + d : 0 };
   }
   const avoidance = (S) => { const o = swingOutcomes(S); return Math.min(0.6, o.miss + o.dodge + o.parry); };
   const CRUSH_CHANCE = 0.15;
@@ -2577,11 +2586,13 @@
     return through * swingShare(S, diff, through * MOB_SWING, 0) * (1 + (S.damageTaken || 0) / 100);
   }
 
+  const ALL_LAND = 1 + CRUSH_CHANCE * (CRUSH_DAMAGE - 1);
   function ehp(R, level) {
     const S = R.S, boss = level + 3;
     const armorDR = Math.min(0.75, S.armor / (S.armor + 400 + 85 * boss));
     const share = swingShare(S, 3, bossSwing(boss) * (1 - armorDR), SHIELD_BLOCK_USE);
-    return S.health / ((1 - armorDR) * share) / (1 + (S.damageTaken || 0) / 100);
+    const counted = S.halfAvoidance ? Math.sqrt(share * ALL_LAND) : share;
+    return S.health / ((1 - armorDR) * counted) / (1 + (S.damageTaken || 0) / 100);
   }
   const TANK_MIX = { survival: 0.7, damage: 0.3 };
   const tankScore = (survival, dealt) => TANK_MIX.survival * Math.log(survival) + TANK_MIX.damage * Math.log(1 + dealt);
@@ -2843,7 +2854,7 @@
       ? ["the Agility per 1% crit at your level", `measured: ${round(agiMeasured[agiLevels[0]], 1)} at level ${agiLevels[0]}, ` +
         `${round(agiMeasured[lastMeasured], 1)} at level ${lastMeasured}` + (lastMeasured < 60
           ? `; above that a straight line to the original game's ${at60} at level 60 (an estimate there)` : ""), FROM.checked(`the owner's Warrior at levels ${agiLevels[0]} to ${lastMeasured}, ` +
-          "from its dodge, which weapon skill doesn't change (its crit gives the same; the game's own Agility tooltip at level " +
+          "from its dodge, which weapon skill doesn't change, less the dodge its gear's Defense and dodge rating give (its crit gives the same; the game's own Agility tooltip at level " +
           "11 credits all of the crit to Agility)")]
       : ["the Agility per 1% crit at your level", `1% per ${at60} Agility at level 60; below 60, ${at60} × your level ÷ 60 ` +
         "(levels under 10 count as 10)", `${FROM.rule} at level 60; below it ${FROM.estimate}. Forever's own character sheet ` +
@@ -2906,8 +2917,10 @@
     const blocked = `min(${landed}, block / 100)`;
     const passive = `(${landed} - ${blocked} * (1 - ${keep}) + min(${landed} - ${blocked}, ${CRUSH_CHANCE}) * ${CRUSH_DAMAGE - 1})`;
     const covered = `min(1, shieldBlock * ${SHIELD_BLOCK_USE} / (${sb.cdMs / 1000 / MOB_SWING} * ${landed}))`;
+    const share = `(${covered} * ${landed} * ${keep} + (1 - ${covered}) * ${passive})`;
+    const bear = t === "DRUID";
     out.push({ name: "Effective health", digits: 0,
-      expr: `health / ((1 - ${armorCut}) * (${covered} * ${landed} * ${keep} + (1 - ${covered}) * ${passive}) * (1 + damageTaken / 100))`,
+      expr: `health / ((1 - ${armorCut}) * ${bear ? `sqrt(${share} * ${ALL_LAND})` : share} * (1 + damageTaken / 100))`,
       text: "how much damage you can take before you die, what the planner calls survival: health ÷ (the share of a raid " +
         "boss's swings that gets through your armor × what an average swing does once it's through × what Defensive Stance, " +
         "talents or your race change in the damage you take). The boss is 3 levels " +
@@ -2915,7 +2928,10 @@
         `${pct(BASE_MISS)}% misses and your dodge and parry count up to 60% together; with a shield, a block takes your ` +
         `Block Value off a swing; ${pct(CRUSH_CHANCE)}% of its swings are crushing blows for ${CRUSH_DAMAGE} times the damage ` +
         "(once misses, dodges, parries and blocks are taken out)." +
-        (t === "WARRIOR" ? ` Shield Block, pressed on ${pct(SHIELD_BLOCK_USE)}% of its cooldowns, blocks the next ${charges} swings that get through.` : ""),
+        (t === "WARRIOR" ? ` Shield Block, pressed on ${pct(SHIELD_BLOCK_USE)}% of its cooldowns, blocks the next ${charges} swings that get through.` : "") +
+        (bear ? " A Druid tanks as a Bear, whose mitigation is armor and health, so dodge counts half: what an average swing does is " +
+          `taken halfway (on a multiplying scale: the square root of the two multiplied) between that and every swing landing (${ALL_LAND}, ` +
+          "crushing blows and all)." : ""),
       note: "Enemies' crits aren't counted: almost none land on Forever (the owner's combat logs: 1 in 1,376 swings at level 30, " +
         "under 0.3% at 60).",
       numbers: [
@@ -2937,6 +2953,11 @@
           [`${pct(SHIELD_BLOCK_USE)}%`, "how often Shield Block is pressed when it's ready",
             "the owner's combat logs at 60: 500 Shield Blocks in 3,420 seconds of dungeon bosses"],
           [`${charges} swings`, "how many swings one Shield Block blocks, while it lasts", FROM.files("Shield Block's tooltip")],
+        ] : []),
+        ...(bear ? [
+          ["half", "how much a Bear's dodge counts, beside armor and health", FROM.planner],
+          [`${ALL_LAND}`, `what a swing does on average when none misses or is dodged: 1, and ${pct(CRUSH_CHANCE)}% crushing blows ` +
+            `for ${CRUSH_DAMAGE - 1} more`, FROM.planner],
         ] : []),
       ] });
     if (cls.power === 0) {

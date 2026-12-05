@@ -17,7 +17,6 @@
   const NAMES = { ...STAT_TEXT, armor: "Armor", bonusArmor: "Bonus Armor", mainHand: "Main-hand weapon", offHand: "Off-hand weapon", ranged: "Ranged weapon" };
   const WEAPON = { mainHand: true, offHand: true, ranged: true };
   const KEYS = ["armor", ...Object.keys(STAT_TEXT).filter((k) => !/Resist|^resistAll$|^cooking$/.test(k))];
-  const NO_PARRY = ["MAGE", "PRIEST", "WARLOCK", "DRUID"];
   const SECTION = {
     survival: { title: "Staying alive", total: "your effective health is", unit: "effective health",
       about: "Effective health is how much damage you can take before you die: your health, and what your armor, dodge, parry and blocks " +
@@ -77,7 +76,8 @@
     const h = el("h3", null, `${s.title}: ${s.total} ${amount(section.total)}${s.after ? " " + s.after : ""}` +
       (sunder ? `, with your Sunder Armor at ${sunder.stacks} stacks` : ""));
     h.title = s.about + (sunder ? ` Against an elite this counts your own Sunder Armor: ${sunder.stacks} stacks from the start of the fight, ` +
-      "then kept up, its rage paid out of this number. A normal enemy's number counts none: it dies before the stacks pay for themselves." : "");
+      "then kept up, its rage paid out of this number. A normal enemy's number counts none: it dies before the stacks pay for themselves." : "") +
+      (section.kind === "survival" && W.base.R.S.halfAvoidance ? " A Druid tanks as a Bear, on armor and health first: dodge counts half." : "");
     h.classList.add("hint-u");
     box.append(h);
     const t = el("table", "stat-table");
@@ -118,7 +118,7 @@
     const role = kit.bisRole();
     const ctx = app.ctx();
     if (role === "tank") ctx.tank = true;
-    const W = KP.calc.statWeights(ctx, role, KEYS.filter((k) => !(k === "parry" && NO_PARRY.includes(state.cls.token))));
+    const W = KP.calc.statWeights(ctx, role, KEYS);
     const sections = KP.calc.statList(W);
     head.append(el("p", "muted", "Worked out for this character as it stands: its level, race and talents, the gear picked on the Gear & Stats tab, " +
       "and the target and buffs chosen on the right."));

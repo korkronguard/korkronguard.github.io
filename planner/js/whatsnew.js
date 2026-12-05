@@ -103,7 +103,7 @@
         case "prof": add(`Requires ${old.prof || "no profession"} → ${c.prof || "no profession"}`); break;
         case "set": add(`Set: ${old.set || "none"} → ${c.set || "none"}`); break;
         case "classMask": add(`Classes: ${classList(old) || "all"} → ${classList(c) || "all"}`); break;
-        case "unique": add(c.unique ? "Now unique" : "No longer unique"); break;
+        case "unique": add(`${(old.unique || []).join(", ") || "Not unique"} → ${(c.unique || []).join(", ") || "not unique"}`); break;
         case "flavor": add("Description changed"); break;
         case "bop": case "boe":
           if (field === "boe" && fields.includes("bop")) break;
@@ -332,7 +332,7 @@
   function tooltip(c) {
     const box = el("div", "itip");
     box.append(el("h4", "q-" + QUALITY[c.quality], c.name));
-    if (c.unique) box.append(el("div", null, "Unique"));
+    for (const line of c.unique || []) box.append(el("div", null, line));
     if (binding(c)) box.append(el("div", null, binding(c)));
     if (c.inv && c.inv !== 18) {
       const right = c.class === 2 ? WEAPON_NAMES[c.subclass] || typeName(c)

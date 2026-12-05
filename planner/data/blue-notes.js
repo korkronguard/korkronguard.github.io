@@ -1,5 +1,15 @@
 window.KP = window.KP || {};
 KP.blueNotes = [
+  { post: 31171534, update: "e23c602c1f", text: "Dire Maul's Tribute buffs (Fengus' Ferocity, Mol'dar's Moxie, Slip'kik's Savvy) now end when you die." },
+  { post: 31181612, update: "e23c602c1f", cls: "DRUID", text: "Bear threat lowered: Maul now 1.2 times its damage (was 1.75), Lacerate's weapon damage 1.5 times (was 3.33) and its bleed 2.3 times (was 3.33), Primal Bite 2.1 times (was 3). The server keeps threat to itself, so the files can't show it." },
+  { post: 31190252, update: "e23c602c1f", cls: "HUNTER", text: "Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot. Their tooltips don't say so yet." },
+  { post: 31181612, update: "e23c602c1f", cls: "PALADIN", text: "Judgement of Fury deals about 18% less damage, as Seal of Fury and Holy Shield do (theirs show in their tooltips)." },
+  { post: 31171534, update: "e23c602c1f", cls: "PALADIN", text: "Retribution: Eye for an Eye now strikes the enemy that hit you, not your current target, and no longer deals damage when a heal over time crits on you." },
+  { post: 31171534, update: "e23c602c1f", cls: "PALADIN", text: "Retribution: Sanctified Judgements no longer returns too much mana when you also have Benediction." },
+  { post: 31171534, update: "e23c602c1f", cls: "ROGUE", text: "Assassination: Relentless Strikes no longer works as if it had all 5 points at every rank. That's the \"Numbers changed, tooltip didn't\" on Relentless Strikes." },
+  { post: 31171534, update: "e23c602c1f", cls: "ROGUE", text: "Subtlety: Preparation now resets Shank's cooldown." },
+  { post: 31181612, update: "e23c602c1f", cls: "ROGUE", text: "Subtlety: Death Mark can store 50% more damage. Its cap isn't in the game's files." },
+  { post: 31171534, update: "e23c602c1f", cls: "WARLOCK", text: "Demonology: Demonic Aegis no longer makes Demon Skin and Demon Armor fall off when you enter or leave an instance." },
   { post: 31138095, update: "065b879e35", text: "Stamina now gives 15 health a point above the first 20, up from 10. The game's own table still says 10." },
   { post: 31138095, update: "065b879e35", text: "Food, bandages and healing potions heal 25% more, and drinks restore 25% more mana: the drinks', potions' and bandages' new numbers are in this update's items." },
   { post: 31138095, update: "065b879e35", text: "Undead: Touch of the Grave no longer triggers on a target held by breakable crowd control or a root, like Frost Nova." },
