@@ -4,7 +4,7 @@ window.KG_CONQUESTS = [
     place: "Upper Blackrock Spire",
     date: "2026-12-01",
     image: "upper-blackrock-spire.jpg",
-    note: "Ten of the Guard over General Drakkisath. Grimscar Greystone took the picture.",
+    note: "Ten of the Guard over General Drakkisath.",
     party: ["Sata Skystrider", "Maltstorm Kegbreaker", "Nerrfed Forever", "Nory Evergale", "Sullen Blightfall", "Arrestable Offense", "Frankie Mermaidd", "Smoking Peacebloom", "Spikey Booger", "Grimscar Greystone"]
   },
   {
