@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-04T00:01:33.000Z",
+  "updated": "2026-12-04T21:06:36.000Z",
   "realm": null,
   "events": [
     {
@@ -8,14 +8,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-08",
       "pillar": "server",
       "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
-      "source": "game"
-    },
-    {
-      "title": "Weekly dungeons quest",
-      "date": "2026-12-03",
-      "time": "19:30",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
