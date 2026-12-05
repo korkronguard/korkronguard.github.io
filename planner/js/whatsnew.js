@@ -181,7 +181,7 @@
     f = {
       ...f,
       v: ["items", "spells", "posts"].includes(p.get("v")) ? p.get("v") : FIRST_VIEW,
-      st: ["ability", "talent", "racial"].includes(p.get("st")) ? p.get("st") : "",
+      st: ["ability", "talent", "racial", "set"].includes(p.get("st")) ? p.get("st") : "",
       pk: POST_KINDS.some(([k]) => k === p.get("pk")) ? p.get("pk") : "all",
       u: u === "all" || DATA.updates.some((x) => x.id === u) ? u : f.u,
       k: KIND_NAME[p.get("k")] ? p.get("k") : "all",
@@ -250,7 +250,7 @@
     const box = $("views");
     box.textContent = "";
     const inChosen = (entries) => (f.u === "all" ? entries : inUpdate(entries, f.u)).length;
-    const views = [["items", "Items", inChosen(ENTRIES)], ["spells", "Abilities & Talents", inChosen(SPELLS)],
+    const views = [["items", "Items", inChosen(ENTRIES)], ["spells", "Abilities, Talents & Sets", inChosen(SPELLS)],
       ["posts", "Blizzard's Posts", POSTS.length]];
     for (const [v, label, n] of views) {
       const b = el("button", null, `${label} ${n}`);
@@ -437,7 +437,7 @@
     const classes = updateClasses(f.u);
     const box = el("div", "wn-also");
     box.append(el("strong", null, classes.length ? `Class changes in this update: ${classes.join(", ")}.` : "Changes for every class in this update."));
-    const go = el("button", "btn", n ? `See the ${n} ability and talent change${n === 1 ? "" : "s"}` : "See Blizzard's notes");
+    const go = el("button", "btn", n ? `See the ${n} ability, talent and set change${n === 1 ? "" : "s"}` : "See Blizzard's notes");
     go.type = "button";
     go.addEventListener("click", () => set({ v: "spells" }));
     box.append(go);

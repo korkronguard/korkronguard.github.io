@@ -9,7 +9,7 @@
 
   const KINDS = [["added", "New"], ["changed", "Changed"], ["removed", "Removed"]];
   const KIND_NAME = Object.fromEntries(KINDS);
-  const TYPES = [["ability", "Abilities"], ["talent", "Talents"], ["racial", "Racials"]];
+  const TYPES = [["ability", "Abilities"], ["talent", "Talents"], ["racial", "Racials"], ["set", "Set bonuses"]];
   const POST_KINDS = [["notes", "Hotfixes & class notes"], ["news", "News"], ["reply", "Forum replies"], ["other", "Other posts"]];
   const POST_KIND_NAME = Object.fromEntries(POST_KINDS);
   const POWER = { 0: "mana", 1: "rage", 3: "energy" };
@@ -158,6 +158,12 @@
     }
   }
 
+  const piecesText = (ranks) => ranks.map((r) => r.pieces).join(", ");
+
+  function setDiffs(old, now, add) {
+    if (piecesText(old) !== piecesText(now)) add(`Bonuses at ${piecesText(old)} pieces → ${piecesText(now)}`);
+  }
+
   function formDiffs(old, now, add) {
     const has = (mask, bit) => Boolean(((mask || 0) >>> bit) & 1);
     for (let bit = 0; bit < 32; bit++) {
@@ -176,7 +182,7 @@
     const list = (names) => (names || []).join(", ") || "none";
     for (const field of fields) {
       switch (field) {
-        case "ranks": rankDiffs(old.ranks || [], c.ranks || [], add); break;
+        case "ranks": (c.type === "set" ? setDiffs : rankDiffs)(old.ranks || [], c.ranks || [], add); break;
         case "name": add(`Renamed from “${old.name}”`); break;
         case "forms": case "notIn":
           if (field === "notIn" && fields.includes("forms")) break;
@@ -224,8 +230,12 @@
   const className = (token) => (CLASSES.find((cl) => cl.token === token) || {}).name || "";
   const racialClasses = (c) => CLASSES.filter((cl) => c.classMask & (1 << (cl.id - 1))).map((cl) => cl.name).join(", ");
 
+  const labeled = (c) => c.type === "set" || c.ranks.length > 1;
+  const rankLabel = (c, i) => (c.type === "set" ? `(${c.ranks[i].pieces}) Set` : `Rank ${i + 1}`);
+
   function spellMeta(c) {
     const ranks = c.ranks.length > 1 ? `${c.ranks.length} ranks` : "";
+    if (c.type === "set") return [className(c.cls), "Item set", `bonuses at ${piecesText(c.ranks)} pieces`].filter(Boolean).join(" · ");
     if (c.type === "racial") return ["Racial", c.races.join(", "), c.classMask ? racialClasses(c) : ""].filter(Boolean).join(" · ");
     return [className(c.cls), c.type === "talent" ? `${c.tree} talent` : "Ability", ranks, c.races ? `${c.races.join(", ")} only` : ""]
       .filter(Boolean).join(" · ");
@@ -281,7 +291,7 @@
       const old = before(c).ranks;
       for (const i of changed) {
         const runs = wordRuns(old[i].text, c.ranks[i].text);
-        const label = c.ranks.length > 1 ? `Rank ${i + 1}: ` : "";
+        const label = labeled(c) ? `${rankLabel(c, i)}: ` : "";
         const was = el("div", "wn-rank-text"), now = el("div", "wn-rank-text");
         appendRuns(was, runs.filter((r) => r.kind !== "new"));
         appendRuns(now, runs.filter((r) => r.kind !== "old"));
@@ -300,7 +310,7 @@
     if (e.kind === "removed") box.append(el("div", "lbl", "Before it was removed"));
     for (const [i, r] of c.ranks.entries()) {
       const line = el("div", "wn-rank-line");
-      if (c.ranks.length > 1) line.append(el("span", "lbl", `Rank ${i + 1}`));
+      if (labeled(c)) line.append(el("span", "lbl", rankLabel(c, i)));
       line.append(el("div", "wn-rank-text", r.text));
       if (rankFacts(r)) line.append(el("div", "wn-meta", rankFacts(r)));
       box.append(line);
@@ -330,7 +340,7 @@
       if (changed.length) {
         const top = changed[changed.length - 1];
         const words = el("span", "wn-sum");
-        if (c.ranks.length > 1) words.append(el("span", "wn-rank-label", `Rank ${top + 1}: `));
+        if (labeled(c)) words.append(el("span", "wn-rank-label", `${rankLabel(c, top)}: `));
         appendRuns(words, shortRuns(wordRuns(before(c).ranks[top].text, c.ranks[top].text)));
         main.append(words);
       }
@@ -372,8 +382,10 @@
   }
 
   function spellGroups(list) {
-    const groups = [...CLASSES.map((cl) => [cl.token, cl.name, cl.color]), ["", "Racials", null]];
-    return groups.map(([token, name, color]) => ({ token, name, color, entries: list.filter((e) => e.card.cls === token) }))
+    const groups = [...CLASSES.map((cl) => ({ key: cl.token, name: cl.name, color: cl.color, has: (c) => c.cls === cl.token })),
+      { key: "racial", name: "Racials", has: (c) => c.type === "racial" },
+      { key: "set", name: "Sets for every class", has: (c) => c.type === "set" && !c.cls }];
+    return groups.map(({ key, name, color, has }) => ({ key, name, color, entries: list.filter((e) => has(e.card)) }))
       .filter((g) => g.entries.length);
   }
 
@@ -381,10 +393,10 @@
     const list = SPELLS.filter((e) => spellPasses(e, f)).sort((a, b) => a.card.name.localeCompare(b.card.name));
     const inUpdate = SPELLS.filter((e) => updateMatches(e, f)).length;
     const panel = notesPanel(f);
-    $("summary").textContent = !inUpdate ? "This update didn't change any abilities, talents or racials in the game's files."
+    $("summary").textContent = !inUpdate ? "This update didn't change any abilities, talents, racials or set bonuses in the game's files."
       : !list.length ? (panel ? "No changes in the game's files match, only what Blizzard said." : "Nothing matches these filters.")
         : `${list.length} change${list.length === 1 ? "" : "s"}` + (list.length !== inUpdate ? ` match your filters (of ${inUpdate})` : "") +
-          ". Click one for every rank, before and after.";
+          ". Click one for every rank or set bonus, before and after.";
     const out = $("results");
     out.textContent = "";
     if (panel) out.append(panel);
@@ -394,7 +406,7 @@
       if (g.color) h.style.color = g.color;
       h.append(el("span", "n", String(g.entries.length)));
       const ul = el("ul", "wn-list");
-      const key = `spell:${g.token}`;
+      const key = `spell:${g.key}`;
       const shown = allShown.has(key) ? g.entries : g.entries.slice(0, ROWS_SHOWN);
       for (const e of shown) ul.append(spellRow(e, f, open));
       section.append(h, ul);
@@ -475,6 +487,6 @@
   }
 
   KP.whatsNewViews = { $, el, longDate, fillSelect, expandable, spriteIcon, before, KINDS, KIND_NAME, POST_KINDS, SPELLS, POSTS,
-    wordRuns, shortRuns, spellDiffs, changeKind, changedTexts, spellMeta, spellPasses, postPasses, updateNotes, updateClasses,
+    wordRuns, shortRuns, spellDiffs, changeKind, changedTexts, rankLabel, spellMeta, spellPasses, postPasses, updateNotes, updateClasses,
     notesPanel, spellGroups, renderSpellFilters, renderSpells, renderPostFilters, renderPosts };
 })();
