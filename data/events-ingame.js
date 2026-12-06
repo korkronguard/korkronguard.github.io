@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-06T17:34:14.000Z",
+  "updated": "2026-12-06T21:43:26.000Z",
   "realm": null,
   "events": [
     {
@@ -53,6 +53,14 @@ window.KG_INGAME = {
       "title": "Weekly Dungeon Quest",
       "date": "2026-12-08",
       "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Raid on Mount Hyjal 20 Man",
+      "date": "2026-12-11",
+      "time": "22:10",
       "hours": 2,
       "pillar": "hearth",
       "source": "game"
