@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-05T15:13:12.000Z",
+  "updated": "2026-12-06T17:34:14.000Z",
   "realm": null,
   "events": [
     {
@@ -47,6 +47,14 @@ window.KG_INGAME = {
       "endDate": "2026-12-15",
       "pillar": "server",
       "notes": "The battle at Darkspear Islands is heating up. Join up and prove your might!",
+      "source": "game"
+    },
+    {
+      "title": "Weekly Dungeon Quest",
+      "date": "2026-12-08",
+      "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
       "source": "game"
     },
     {
