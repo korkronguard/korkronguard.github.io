@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-07T03:58:50.000Z",
+  "updated": "2026-12-07T17:00:10.000Z",
   "realm": null,
   "events": [
     {
@@ -47,6 +47,13 @@ window.KG_INGAME = {
       "time": "20:00",
       "hours": 2,
       "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "The Outriders ride out",
+      "date": "2026-12-10",
+      "pillar": "outriders",
+      "notes": "Details kept private. Ask an officer in game.",
       "source": "game"
     },
     {
