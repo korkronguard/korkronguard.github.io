@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-06T21:43:26.000Z",
+  "updated": "2026-12-07T03:58:50.000Z",
   "realm": null,
   "events": [
     {
@@ -8,14 +8,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-08",
       "pillar": "server",
       "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
-      "source": "game"
-    },
-    {
-      "title": "Onyxia Attunement Part 1",
-      "date": "2026-12-05",
-      "time": "22:10",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
