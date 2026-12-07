@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-07T17:00:10.000Z",
+  "updated": "2026-12-07T18:35:46.000Z",
   "realm": null,
   "events": [
     {
@@ -8,13 +8,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-08",
       "pillar": "server",
       "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
-      "source": "game"
-    },
-    {
-      "title": "Stranglethorn Fishing Extravaganza",
-      "date": "2026-12-06",
-      "pillar": "server",
-      "notes": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can! Will you be the master fisherman who catches forty fish first and wins the grand prize?",
       "source": "game"
     },
     {
