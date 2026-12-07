@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-07T18:35:46.000Z",
+  "updated": "2026-12-07T21:27:37.000Z",
   "realm": null,
   "events": [
     {
@@ -37,6 +37,14 @@ window.KG_INGAME = {
     {
       "title": "Weekly Dungeon Quest",
       "date": "2026-12-08",
+      "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Barrow Deeps 10 man",
+      "date": "2026-12-09",
       "time": "20:00",
       "hours": 2,
       "pillar": "hearth",
