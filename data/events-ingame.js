@@ -11,14 +11,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "Onyxia Attunement Part 2",
-      "date": "2026-12-06",
-      "time": "22:10",
-      "hours": 2,
-      "pillar": "hearth",
-      "source": "game"
-    },
-    {
       "title": "Darkmoon Faire",
       "date": "2026-12-07",
       "endDate": "2026-12-14",
