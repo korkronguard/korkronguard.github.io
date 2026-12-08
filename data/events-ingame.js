@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-07T21:27:37.000Z",
+  "updated": "2026-12-08T03:41:03.000Z",
   "realm": null,
   "events": [
     {
@@ -30,6 +30,14 @@ window.KG_INGAME = {
       "title": "Weekly Dungeon Quest",
       "date": "2026-12-08",
       "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "ZF Dungeon",
+      "date": "2026-12-08",
+      "time": "22:00",
       "hours": 2,
       "pillar": "hearth",
       "source": "game"
