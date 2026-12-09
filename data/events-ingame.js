@@ -1,15 +1,7 @@
 window.KG_INGAME = {
-  "updated": "2026-12-09T05:57:29.000Z",
+  "updated": "2026-12-09T06:03:09.000Z",
   "realm": null,
   "events": [
-    {
-      "title": "Call to Arms: Warsong Gulch",
-      "date": "2026-12-01",
-      "endDate": "2026-12-08",
-      "pillar": "server",
-      "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
-      "source": "game"
-    },
     {
       "title": "Darkmoon Faire",
       "date": "2026-12-07",
