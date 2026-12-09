@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-08T03:41:03.000Z",
+  "updated": "2026-12-09T05:57:29.000Z",
   "realm": null,
   "events": [
     {
@@ -60,6 +60,14 @@ window.KG_INGAME = {
     {
       "title": "Raid on Mount Hyjal 20 Man",
       "date": "2026-12-11",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Onyxia Puggin'",
+      "date": "2026-12-12",
       "time": "22:10",
       "hours": 2,
       "pillar": "hearth",
