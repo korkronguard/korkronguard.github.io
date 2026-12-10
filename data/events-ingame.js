@@ -19,14 +19,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "ZF Dungeon",
-      "date": "2026-12-08",
-      "time": "22:00",
-      "hours": 2,
-      "pillar": "hearth",
-      "source": "game"
-    },
-    {
       "title": "Barrow Deeps 10 man",
       "date": "2026-12-09",
       "time": "20:00",
