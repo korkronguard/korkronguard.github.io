@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-11T00:46:31.000Z",
+  "updated": "2026-12-11T21:16:31.000Z",
   "realm": null,
   "events": [
     {
@@ -23,14 +23,6 @@ window.KG_INGAME = {
       "date": "2026-12-10",
       "pillar": "outriders",
       "notes": "Details kept private. Ask an officer in game.",
-      "source": "game"
-    },
-    {
-      "title": "Jacks BRD Quest Run",
-      "date": "2026-12-10",
-      "time": "17:00",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
