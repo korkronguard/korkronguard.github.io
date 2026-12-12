@@ -19,13 +19,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "The Outriders ride out",
-      "date": "2026-12-10",
-      "pillar": "outriders",
-      "notes": "Details kept private. Ask an officer in game.",
-      "source": "game"
-    },
-    {
       "title": "Jacks Ony Attunement",
       "date": "2026-12-11",
       "time": "11:00",
