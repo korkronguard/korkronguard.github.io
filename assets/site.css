@@ -254,6 +254,7 @@ a.chip:hover { filter: brightness(1.25); }
 .from-game { font-size: 13px; color: var(--faint); font-style: italic; }
 
 .trophies { display: flex; flex-wrap: wrap; justify-content: center; gap: 28px; margin-top: 34px; }
+.raid-title { text-align: center; font-size: 26px; color: #f3e4c6; letter-spacing: .04em; margin: 44px 0 0; }
 .trophies .empty { flex: 0 1 640px; margin: 0; }
 .trophy { flex: 0 1 560px; margin: 0; padding: 14px 14px 22px; border-top: 3px solid var(--blood); text-align: center; }
 .trophy-pic { display: block; border: 1px solid var(--gold-soft); box-shadow: 0 0 0 4px rgba(13, 9, 7, .7), 0 10px 26px rgba(0, 0, 0, .6); }

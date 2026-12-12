@@ -26,11 +26,11 @@
     <div class="wrap">
       <h2 class="section-title">Raids</h2>
       <div class="rule">&#9670;</div>
-      <div class="trophies" id="raids"></div>
+      <div id="raids"></div>
 
       <h2 class="section-title" style="margin-top:80px">Dungeons</h2>
       <div class="rule">&#9670;</div>
-      <div class="trophies" id="dungeons"></div>
+      <div id="dungeons"></div>
     </div>
   </section>
 </main>
@@ -64,14 +64,26 @@
       "</figcaption></figure>";
   }
 
-  function render(el, kind, emptyText) {
-    var list = (window.KG_CONQUESTS || []).filter(function (c) { return c.kind === kind; })
+  function newestFirst(kind) {
+    return (window.KG_CONQUESTS || []).filter(function (c) { return c.kind === kind; })
       .sort(function (a, b) { return a.date < b.date ? 1 : a.date > b.date ? -1 : 0; });
-    el.innerHTML = list.length ? list.map(trophy).join("") : '<p class="empty panel">' + emptyText + "</p>";
   }
 
-  render(document.getElementById("raids"), "raid", "No raid has fallen to the Guard yet. The Vanguard's first raid clears will hang here.");
-  render(document.getElementById("dungeons"), "dungeon", "No dungeon clears set down yet.");
+  function trophies(list, emptyText) {
+    return '<div class="trophies">' + (list.length ? list.map(trophy).join("") : '<p class="empty panel">' + emptyText + "</p>") + "</div>";
+  }
+
+  function raidSections(list) {
+    var raids = list.map(function (c) { return c.raid; }).filter(function (r, i, all) { return all.indexOf(r) === i; });
+    return raids.map(function (raid) {
+      return '<h3 class="raid-title">' + KG.esc(raid) + "</h3>" + trophies(list.filter(function (c) { return c.raid === raid; }));
+    }).join("");
+  }
+
+  var raids = newestFirst("raid");
+  document.getElementById("raids").innerHTML = raids.length ? raidSections(raids)
+    : trophies([], "No raid has fallen to the Guard yet. The Vanguard's first raid clears will hang here.");
+  document.getElementById("dungeons").innerHTML = trophies(newestFirst("dungeon"), "No dungeon clears set down yet.");
 </script>
 </body>
 </html>
