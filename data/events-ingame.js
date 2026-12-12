@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-11T21:16:31.000Z",
+  "updated": "2026-12-12T09:54:21.000Z",
   "realm": null,
   "events": [
     {
@@ -16,14 +16,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-15",
       "pillar": "server",
       "notes": "The battle at Darkspear Islands is heating up. Join up and prove your might!",
-      "source": "game"
-    },
-    {
-      "title": "Jacks Ony Attunement",
-      "date": "2026-12-11",
-      "time": "11:00",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
@@ -63,6 +55,22 @@ window.KG_INGAME = {
       "endDate": "2026-12-22",
       "pillar": "server",
       "notes": "The battle for Arathi Basin grows intense. Greater honor is given to those who pledge sword to their liege and battle in Arathi.",
+      "source": "game"
+    },
+    {
+      "title": "10m Barrows Deep w/ Grim!",
+      "date": "2026-12-15",
+      "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "20m Hyjal",
+      "date": "2026-12-18",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
       "source": "game"
     },
     {
