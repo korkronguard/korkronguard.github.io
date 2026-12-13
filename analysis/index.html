@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WoW Analysis</title>
+  <meta name="description" content="Combat log analysis for WoW: Forever. Runs in your browser; logs are never uploaded.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <h1>WoW Analysis</h1>
+      <span class="muted">for WoW: Forever</span>
+    </div>
+    <div id="file" class="file"></div>
+  </header>
+  <main id="app"></main>
+  <div id="busy" class="busy" hidden>
+    <div class="busy-box">
+      <div id="busy-text">Working…</div>
+      <progress id="busy-bar" max="1" value="0"></progress>
+    </div>
+  </div>
+  <input id="pick" type="file" accept=".txt,text/plain" hidden>
+  <footer class="muted small">Everything runs in this page. Your combat log never leaves your computer. The tips are still
+    being tuned: if one looks wrong, tell Grimscar.</footer>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
