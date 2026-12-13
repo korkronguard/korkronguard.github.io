@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-12T21:37:09.000Z",
+  "updated": "2026-12-12T23:10:45.000Z",
   "realm": null,
   "events": [
     {
@@ -16,14 +16,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-15",
       "pillar": "server",
       "notes": "The battle at Darkspear Islands is heating up. Join up and prove your might!",
-      "source": "game"
-    },
-    {
-      "title": "UBRS for ony attune",
-      "date": "2026-12-12",
-      "time": "11:30",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
