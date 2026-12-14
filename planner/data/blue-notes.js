@@ -1,5 +1,16 @@
 window.KP = window.KP || {};
 KP.blueNotes = [
+  { post: 31279005, update: "42a79056a3", cls: "HUNTER", text: "Explosive Trap now hits its targets every time and triggers Entrapment, and several Hunters' Explosive Traps or Frost Traps can be on the same target at once." },
+  { post: 31256593, update: "42a79056a3", text: "The Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer now reach players in all six capital cities. The first two no longer reach Durotar, The Barrens, Elwynn Forest, Westfall or Redridge Mountains." },
+  { post: 31244767, update: "e1df558596", cls: "HUNTER", text: "Pets now take their hit chance from your ranged hit chance. They used to get too much." },
+  { post: 31244767, update: "e1df558596", cls: "HUNTER", text: "Summon Hawk had lost more damage than intended in the Dec 4 tuning; that's fixed. Its tooltip didn't change." },
+  { post: 31244767, update: "e1df558596", cls: "HUNTER", text: "Pets have 25% more health, at every level, to match players' bigger health from Stamina, and their melee deals 20% less, fixing a bug that had raised it. Mend Pet heals 25% more (its tooltip shows it)." },
+  { post: 31244767, update: "e1df558596", cls: "WARLOCK", text: "Demons have 25% more health, at every level, to match players' bigger health from Stamina, and their melee deals 20% less, fixing a bug that had raised it. Health Funnel and Healthstones heal 25% more (their tooltips show it)." },
+  { post: 31244767, update: "e1df558596", cls: "PALADIN", text: "The Revelation enchant is no longer used up by the first Holy Shock or Light's Vigil, so both can critically strike again." },
+  { post: 31244767, update: "e1df558596", text: "Undead: Touch of the Grave now drains 4% of your maximum health (was 5%), the same damage as before Stamina's increase, but still heals you for 5% of your maximum health." },
+  { post: 31230039, update: "e250beae1c", cls: "HUNTER", text: "Old copies of Lightning Reflexes and Improved Serpent Sting, left over from Forever's early development, could still be learned. They're gone and their points were refunded. The tree's own Lightning Reflexes stays." },
+  { post: 31230039, update: "e250beae1c", cls: "PRIEST", text: "An old copy of Holy Specialization, left over from Forever's early development, could still be learned. It's gone and its points were refunded. The tree's own Holy Specialization stays." },
+  { post: 31230039, update: "e250beae1c", text: "Deathbone Guardian's 5-piece bonus always made your attacks 2% less likely to be dodged or parried; now the game also shows it as expertise. That's the \"Numbers changed, tooltip didn't\" on the set." },
   { post: 31171534, update: "e23c602c1f", text: "Dire Maul's Tribute buffs (Fengus' Ferocity, Mol'dar's Moxie, Slip'kik's Savvy) now end when you die." },
   { post: 31181612, update: "e23c602c1f", cls: "DRUID", text: "Bear threat lowered: Maul now 1.2 times its damage (was 1.75), Lacerate's weapon damage 1.5 times (was 3.33) and its bleed 2.3 times (was 3.33), Primal Bite 2.1 times (was 3). The server keeps threat to itself, so the files can't show it." },
   { post: 31190252, update: "e23c602c1f", cls: "HUNTER", text: "Strider Kick now shares a cooldown with Aimed Shot and Multi-Shot. Their tooltips don't say so yet." },
