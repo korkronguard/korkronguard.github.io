@@ -122,6 +122,12 @@ a { color: var(--accent); }
 .table .wide { width: 35%; }
 .table.compact { font-size: 13px; }
 .table.compact td { padding: 3px 8px; }
+.table.raid th { white-space: normal; vertical-align: bottom; }
+.badge.count { display: inline-block; min-width: 28px; }
+.pick { display: inline-flex; gap: 6px; align-items: center; padding: 3px 10px; border: 1px solid var(--border); border-radius: 14px; cursor: pointer; }
+.pick:hover { border-color: var(--muted); }
+.name-btn { font: inherit; font-weight: 600; color: var(--class, var(--ink)); background: none; border: 0; padding: 0; cursor: pointer; }
+.name-btn:hover { text-decoration: underline; }
 
 .tl { display: block; width: 100%; height: auto; }
 .tl text { fill: var(--ink-2); font-size: 12px; font-family: system-ui, "Segoe UI", sans-serif; }
