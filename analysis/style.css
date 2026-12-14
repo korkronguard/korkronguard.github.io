@@ -103,6 +103,7 @@ a { color: var(--accent); }
 .badge.medium { background: var(--accent); }
 .badge.minor { background: var(--muted); }
 .badge.ok { background: var(--kill); }
+.badge.info { background: var(--surface-2); color: var(--ink-2); }
 .bar.aim { position: relative; overflow: visible; }
 .bar.aim > i { position: absolute; top: -3px; bottom: -3px; width: 2px; margin-left: -1px; background: var(--ink); }
 
