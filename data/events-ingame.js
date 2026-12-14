@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-14T02:58:21.000Z",
+  "updated": "2026-12-14T06:24:55.000Z",
   "realm": null,
   "events": [
     {
@@ -26,6 +26,14 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
+      "title": "10 Barrows Trash Farm",
+      "date": "2026-12-14",
+      "time": "20:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
       "title": "Feast of Winter Veil",
       "date": "2026-12-15",
       "endDate": "2027-01-02",
@@ -45,6 +53,14 @@ window.KG_INGAME = {
       "title": "10m Barrows Deep w/ Grim!",
       "date": "2026-12-15",
       "time": "20:00",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Hyjal Trash BOE farm",
+      "date": "2026-12-16",
+      "time": "20:10",
       "hours": 2,
       "pillar": "hearth",
       "source": "game"
