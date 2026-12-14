@@ -19,13 +19,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "Stranglethorn Fishing Extravaganza",
-      "date": "2026-12-13",
-      "pillar": "server",
-      "notes": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can! Will you be the master fisherman who catches forty fish first and wins the grand prize?",
-      "source": "game"
-    },
-    {
       "title": "10 Barrows Trash Farm",
       "date": "2026-12-14",
       "time": "20:10",
