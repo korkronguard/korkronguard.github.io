@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-14T06:24:55.000Z",
+  "updated": "2026-12-14T21:07:19.000Z",
   "realm": null,
   "events": [
     {
@@ -68,6 +68,14 @@ window.KG_INGAME = {
     {
       "title": "20m Hyjal",
       "date": "2026-12-18",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Guild Onyxia Round 2 - FIGHT!",
+      "date": "2026-12-19",
       "time": "22:10",
       "hours": 2,
       "pillar": "hearth",
