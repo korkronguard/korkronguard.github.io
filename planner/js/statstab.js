@@ -59,7 +59,8 @@
     const s = SECTION[section.kind], name = NAMES[row.key] || row.key;
     const out = [`${WEAPON[row.key] ? "Each 1 more damage a second on it" : "1 more point"} adds ${worth(row.worth)} ${s.unit}.`];
     const chance = row.chance == null ? "" : row.key === "crit" ? `; your ${W.spells ? "spell " : ""}crit chance is ${pct(row.chance, 2)}%`
-      : `; with your talents that's ${pct(row.chance, 2)}% ${W.spells ? "spell " : ""}hit`;
+      : row.key === "expertise" ? `; your expertise is ${pct(row.chance, 2)}%, that much less dodged and parried`
+        : `; with your talents that's ${pct(row.chance, 2)}% ${W.spells ? "spell " : ""}hit`;
     out.push(`You have ${amount(row.amount)}${WEAPON[row.key] ? " damage a second on it" : ""}${chance}.`);
     if (row.same != null) out.push(`That's worth as much ${s.unit} as ${pct(row.same, 2)} ${NAMES[row.main]}.`);
     if (row.key === "armor" || row.key === "bonusArmor") out.push("Armor comes in hundreds on an item, so it adds up.");
