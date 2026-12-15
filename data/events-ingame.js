@@ -1,15 +1,7 @@
 window.KG_INGAME = {
-  "updated": "2026-12-14T21:07:19.000Z",
+  "updated": "2026-12-15T08:05:04.000Z",
   "realm": null,
   "events": [
-    {
-      "title": "Darkmoon Faire",
-      "date": "2026-12-07",
-      "endDate": "2026-12-14",
-      "pillar": "server",
-      "notes": "The Darkmoon Faire is here, this time at the foot of Thunder Bluff. Meet Silas Darkmoon and his troupe, play games that test mind and nerve, and behold exotic sights from the four corners of Azeroth... and beyond!",
-      "source": "game"
-    },
     {
       "title": "Call to Arms: Darkspear Islands",
       "date": "2026-12-08",
