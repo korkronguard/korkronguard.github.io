@@ -2537,7 +2537,9 @@
   const mobDps = (L) => Math.max(Math.min(L - 4, 21), 0.014 * L * L + 0.35 * L);
   const MOB_SWING = 2;
   const BOSS_SWING = [[32, 2.9], [60, 7.6]];
+  const RAID_BOSS = { level: 63, swing: 4940 };
   function bossSwing(L) {
+    if (L >= RAID_BOSS.level) return RAID_BOSS.swing;
     const [[l0, r0], [l1, r1]] = BOSS_SWING;
     return (r0 + ((r1 - r0) * Math.min(l1 - l0, Math.max(0, L - l0))) / (l1 - l0)) * mobDps(L) * MOB_SWING;
   }
@@ -2607,20 +2609,22 @@
     normalSpeed: NORMAL_SPEED, unshownAp: UNSHOWN_AP, unshownApPerTick: UNSHOWN_AP_PER_TICK, apDummy: AP_DUMMY, mobArmor: MOB_ARMOR,
     mobHealth: MOB_HEALTH, eliteHealth: ELITE_HEALTH, eliteHit: ELITE_HIT, longFight: FIGHT_SEC, sunderStacks: SUNDER_STACKS, weaponTalents: Object.keys(WEAPON_TALENTS),
     tankMix: TANK_MIX, weaponProbe: WEAPON_PROBE_DPS, drainHitSec: DRAIN_HIT_SEC, crushChance: CRUSH_CHANCE, crushDamage: CRUSH_DAMAGE,
-    shieldBlockUse: SHIELD_BLOCK_USE, bossSwing: BOSS_SWING });
+    shieldBlockUse: SHIELD_BLOCK_USE, bossSwing: BOSS_SWING, raidBoss: RAID_BOSS });
   function meleeTaken(S, level, hitMult = 1, diff = 0) {
     const armorDR = Math.min(0.75, S.armor / (S.armor + 400 + 85 * level));
+    const taken = 1 + (S.damageTaken || 0) / 100;
     const through = mobDps(level) * hitMult * (1 - armorDR);
-    return through * swingShare(S, diff, through * MOB_SWING, 0) * (1 + (S.damageTaken || 0) / 100);
+    return through * swingShare(S, diff, through * MOB_SWING * taken, 0) * taken;
   }
 
   const ALL_LAND = 1 + CRUSH_CHANCE * (CRUSH_DAMAGE - 1);
   function ehp(R, level) {
     const S = R.S, boss = level + 3;
     const armorDR = Math.min(0.75, S.armor / (S.armor + 400 + 85 * boss));
-    const share = swingShare(S, 3, bossSwing(boss) * (1 - armorDR), SHIELD_BLOCK_USE);
+    const taken = 1 + (S.damageTaken || 0) / 100;
+    const share = swingShare(S, 3, bossSwing(boss) * (1 - armorDR) * taken, SHIELD_BLOCK_USE);
     const counted = S.halfAvoidance ? Math.sqrt(share * ALL_LAND) : share;
-    return S.health / ((1 - armorDR) * counted) / (1 + (S.damageTaken || 0) / 100);
+    return S.health / ((1 - armorDR) * counted) / taken;
   }
   const TANK_MIX = { survival: 0.7, damage: 0.3 };
   const tankScore = (survival, dealt) => TANK_MIX.survival * Math.log(survival) + TANK_MIX.damage * Math.log(1 + dealt);
@@ -2930,7 +2934,8 @@
       text: "your armor ÷ (your armor + 400 + 85 × the attacker's level), at most 75%. Here: an attacker of your level.",
       numbers: [
         ["400 + 85 × the attacker's level", "the armor that stops exactly half: with that much armor you take 50% less",
-          FROM.checked("the game's own number for your armor (GetArmorEffectiveness) agrees (the tick)")],
+          FROM.checked("the game's own number for your armor (GetArmorEffectiveness) agrees (the tick); the owner's raid " +
+            "logs at 60 read the same rule on hits from enemies of level 56 to 63")],
         ["at most 75%", "armor never stops more than this", FROM.rule],
         ["an attacker of your level", "who hits you on this line; Effective health below uses a raid boss", FROM.planner],
       ] });
@@ -2940,8 +2945,10 @@
     const bossAt = "(level + 3)";
     const armorCut = `min(0.75, armor / (armor + 400 + 85 * ${bossAt}))`;
     const swingTimes = `min(${highSwing}, max(${lowSwing}, ${lowSwing} + (${bossAt} - ${lowLevel}) * ${(highSwing - lowSwing) / (highLevel - lowLevel)}))`;
-    const through = `${swingTimes} * max(min(${bossAt} - 4, 21), 0.014 * ${bossAt} * ${bossAt} + 0.35 * ${bossAt}) * ${MOB_SWING} * (1 - ${armorCut})`;
-    const keep = `max(0, 1 - blockValue / (${through}))`;
+    const dungeonSwing = `${swingTimes} * max(min(${bossAt} - 4, 21), 0.014 * ${bossAt} * ${bossAt} + 0.35 * ${bossAt}) * ${MOB_SWING}`;
+    const raid = `min(1, max(0, ${bossAt} - ${RAID_BOSS.level - 1}))`;
+    const through = `(${dungeonSwing} * (1 - ${raid}) + ${RAID_BOSS.swing} * ${raid}) * (1 - ${armorCut})`;
+    const keep = `max(0, 1 - blockValue / (${through} * (1 + damageTaken / 100)))`;
     const landed = `(1 - min(0.6, ${BASE_MISS} + (dodge + parry) / 100))`;
     const blocked = `min(${landed}, block / 100)`;
     const passive = `(${landed} - ${blocked} * (1 - ${keep}) + min(${landed} - ${blocked}, ${CRUSH_CHANCE}) * ${CRUSH_DAMAGE - 1})`;
@@ -2953,9 +2960,11 @@
       text: "how much damage you can take before you die, what the planner calls survival: health ÷ (the share of a raid " +
         "boss's swings that gets through your armor × what an average swing does once it's through × what Defensive Stance, " +
         "talents or your race change in the damage you take). The boss is 3 levels " +
-        `above you and swings for ${lowSwing} to ${highSwing} times what a normal enemy of its level does. Its ` +
+        `above you and swings for ${lowSwing} to ${highSwing} times what a normal enemy of its level does; at level 60 it's a ` +
+        `raid boss, ${RAID_BOSS.swing.toLocaleString("en-US")} a swing before armor. Its ` +
         `${pct(BASE_MISS)}% misses and your dodge and parry count up to 60% together; with a shield, a block takes your ` +
-        `Block Value off a swing; ${pct(CRUSH_CHANCE)}% of its swings are crushing blows for ${CRUSH_DAMAGE} times the damage ` +
+        "Block Value off what's left of a swing after armor and those changes in the damage you take; " +
+        `${pct(CRUSH_CHANCE)}% of its swings are crushing blows for ${CRUSH_DAMAGE} times the damage ` +
         "(once misses, dodges, parries and blocks are taken out)." +
         (t === "WARRIOR" ? ` Shield Block, pressed on ${pct(SHIELD_BLOCK_USE)}% of its cooldowns, blocks the next ${charges} swings that get through.` : "") +
         (bear ? " A Druid tanks as a Bear, whose mitigation is armor and health, so dodge counts half: what an average swing does is " +
@@ -2968,15 +2977,19 @@
         [`${lowSwing} to ${highSwing} times`, `a boss's swing before armor, over a normal enemy's (${MOB_SWING} seconds of its damage a ` +
           `second): ${lowSwing} times at level ${lowLevel}, ${highSwing} from level ${highLevel}, a straight line between`,
           `the owner's combat logs: Gnomeregan's bosses at ${lowLevel} swung for 144 to 155, five dungeon bosses at ${highLevel} ` +
-          "(Gizrul, Wyrmthalak, Nerub'enkan, Urok, Mor Grayhoof) for 991 on average over 255 swings; a raid boss not seen yet"],
+          "(Gizrul, Wyrmthalak, Nerub'enkan, Urok, Mor Grayhoof) for 991 on average over 255 swings"],
+        [RAID_BOSS.swing.toLocaleString("en-US"), `a raid boss's swing before armor (level ${RAID_BOSS.level}): the boss when you're level 60`,
+          "the owner's combat logs of Dec 11 to 14: five raid bosses over 753 swings, from Chillhowl's 2,850 to Ancient of " +
+          "Decay's 7,229 (Old Gloomlurker 4,608, Bandalar 4,742, Onyxia 6,161)"],
         [`${pct(BASE_MISS)}%`, "an attack's base chance to miss you",
           FROM.checked("a dungeon's combat log: 4.8% of 1,052 enemy swings at a level 30 tank missed")],
         ["up to 60%", "misses + dodge + parry are counted up to 60%, so stacking them can't make the number run away", FROM.planner],
-        ["your Block Value", "what a block takes off a swing that got through your armor",
-          FROM.checked("the owner's combat logs: every blocked swing of an hour took off the same amount, his Block Value")],
+        ["your Block Value", "what a block takes off a swing, last: after your armor and the changes in the damage you take",
+          FROM.checked("the owner's combat logs: every blocked swing of an hour took off the same amount, the Block Value; " +
+            "1,266 blocked swings in raids at 60 took it off after Defensive Stance's 10%")],
         [`${pct(CRUSH_CHANCE)}%`, "how many of an enemy's swings crush when it's 3 or more levels above you",
           FROM.checked("a dungeon's combat log: 10 of 64 swings at a level 30 tank from enemies 3 levels up crushed, none of 154 " +
-            "from 2 up; at level 60 none of 136 from 2 up")],
+            "from 2 up; at level 60 none of 136 from 2 up, and 22 of 164 from raid bosses while Shield Block was down")],
         [`${CRUSH_DAMAGE} times`, "a crushing blow's damage", FROM.rule],
         ...(t === "WARRIOR" ? [
           [`${pct(SHIELD_BLOCK_USE)}%`, "how often Shield Block is pressed when it's ready",
@@ -3032,7 +3045,7 @@
           [cText, `a curve that rises with level, so the same hit gives less rage as you level up (at level 60 c is ` +
             `${round(rageConversion(60), 1)}); its exact numbers are ${RAGE_C.join(", ")}`, FROM.rule],
           [`${RAGE_TAKEN_PER_C} × damage ÷ c`, "rage from a hit you take: the planner counts it when something is hitting you " +
-            "(a raid boss's damage isn't known)", FROM.rule],
+            "(not yet a raid boss)", FROM.rule],
           [`${RAGE_PER_HIT_TAKEN}`, "more rage per hit that lands: hits of 1 to 29 damage gave 0.6 to 0.95", "a combat log on Forever: one Warrior at level 29"],
         ] });
     }
