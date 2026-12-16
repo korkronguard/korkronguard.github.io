@@ -1,5 +1,8 @@
 window.KP = window.KP || {};
 KP.blueNotes = [
+  { post: 31343771, update: "75cd4ccc26", cls: "WARRIOR", text: "Enrage: a critical strike against you now always triggers it, for 5, 10, 15, 20 or 25% more Physical damage by rank for 12 seconds. The tooltip shows \"?\" for that number. A weaker Enrage replaces a stronger one only in its last 3 seconds." },
+  { post: 31343771, update: "75cd4ccc26", cls: "PRIEST", text: "Power Word: Shield now gains from Power Infusion, as heals do." },
+  { post: 31343771, update: "75cd4ccc26", cls: "SHAMAN", text: "Riptide now heals once as soon as it lands, and each tick gains 20% of your spell power (was 10%). Its tooltip shows neither." },
   { post: 31279005, update: "42a79056a3", cls: "HUNTER", text: "Explosive Trap now hits its targets every time and triggers Entrapment, and several Hunters' Explosive Traps or Frost Traps can be on the same target at once." },
   { post: 31256593, update: "42a79056a3", text: "The Warchief's Blessing, Might of Stormwind and Rallying Cry of the Dragonslayer now reach players in all six capital cities. The first two no longer reach Durotar, The Barrens, Elwynn Forest, Westfall or Redridge Mountains." },
   { post: 31244767, update: "e1df558596", cls: "HUNTER", text: "Pets now take their hit chance from your ranged hit chance. They used to get too much." },

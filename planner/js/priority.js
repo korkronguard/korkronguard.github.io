@@ -289,7 +289,9 @@
     } else if (slam) {
       L.facts.push("Slam left out: after the white damage its cast holds back, the estimate does more with your rage elsewhere. Improved Slam removes the delay.");
     }
-    cdHit("Spearing Strike", "On cooldown; much stronger against Giants, Dragonkin and mounted targets.");
+    const spearRage = A["Spearing Strike"] && A["Spearing Strike"].rageGain;
+    cdHit("Spearing Strike", (spearRage ? `Free, and it gives you ${fmt(spearRage)} Rage: press it first. ` : "") +
+      "Much stronger against Giants, Dragonkin, mounted targets and anything with a physical absorb up.", spearRage ? 1000 : 0);
     if (c.has("Shield Slam") && c.hold.shield) {
       const it = cdHit("Shield Slam", "Works in any stance (game data), so keep using it while you deal damage.", 900);
       if (it && c.talent["Bastion"]) it.facts.push(`Bastion: +${fmt(talentNumber(c, "Bastion"))}% damage with a shield`);

@@ -200,6 +200,7 @@
       rangedHit: 0,
       upkeep: [],
       healCrit: [],
+      healPct: 0,
       costSchool: [],
       damageTaken: 0,
       offhandPct: 0, armorIgnore: 0, extraAttack: 0,
@@ -240,6 +241,7 @@
         for (const e of self) {
           const v = e.value * share;
           if (e.aura === 79) { out.dmgPct.push({ school: e.misc, value: v, name: t.name }); parts.push(`+${Math.round(v * 10) / 10}% damage`); }
+          if (e.aura === 136) { out.healPct += v; parts.push(`+${Math.round(v * 10) / 10}% healing and shields`); }
           if (e.aura === 72) { out.costSchool.push({ school: e.misc, value: v }); parts.push(`${Math.round(v)}% mana cost`); }
           if (e.aura === 51 && share === 1) { out.block += v; parts.push(`+${v}% block`); }
           if (e.aura === 87 && e.misc & 1) { out.damageTaken += v; parts.push(`${Math.round(v * 10) / 10}% physical damage taken`); }
@@ -368,10 +370,11 @@
       if (fi && learned("Shadowburn")) { out.dmgPct.push({ school: 4, value: +fi[1], name: "Shadow and Flame" }); out.upkeep.push("Shadowburn"); parts.push(`+${fi[1]}% Fire (Shadowburn)`); }
       if (parts.length) out.lines.push({ name: "Shadow and Flame", text: parts.join(", ") + ", with them cast on cooldown" });
     }
-    if (beingHit(ctx) && (m = /(\d+)% chance to deal (\d+)% increased Physical damage for (\d+) sec/.exec(text("Enrage")))) {
+    if (beingHit(ctx) && (m = /(\d+)% chance to deal (\d+)% increased Physical damage after being the victim of any damaging attack[\s\S]*Lasts (\d+) sec/.exec(text("Enrage")))) {
       const uptime = 1 - (1 - m[1] / 100) ** (m[3] / ENRAGE_HIT_SEC);
       out.dmgPct.push({ school: 1, value: m[2] * uptime, name: "Enrage" });
-      out.lines.push({ name: "Enrage", text: `+${Math.round(m[2] * uptime * 10) / 10}% Physical damage (up ${Math.round(uptime * 100)}% of the time while you're being hit)` });
+      out.lines.push({ name: "Enrage", text: `+${Math.round(m[2] * uptime * 10) / 10}% Physical damage (up ${Math.round(uptime * 100)}% of the time while you're being hit; ` +
+        "its bigger bonus after a critical strike against you isn't counted: enemies seldom land one)" });
     }
     const sacrifice = text("Demonic Sacrifice") && SACRIFICE[ctx.sacrifice];
     if (sacrifice && (m = sacrifice.re.exec(text("Demonic Sacrifice")))) {
@@ -815,6 +818,12 @@
       rage += bloodRage * cooldownUses(ctx, blood.cdMs);
       from.push("Bloodrage");
     }
+    const spear = use("Spearing Strike");
+    const spearRage = spear && spear.cdMs ? spear.rageGain : 0;
+    if (spearRage) {
+      rage += spearRage * cooldownUses(ctx, spear.cdMs);
+      from.push(`Spearing Strike (${spearRage} each, on cooldown)`);
+    }
     const charge = bookRank("WARRIOR", "Charge", L);
     const pullRage = charge && (stance === "battle" || (tank && learnedTalent(ctx, "Vanguard")))
       ? (charge.rage || 0) + talentNumber(ctx, "Improved Charge", /Charge ability by (\d+)/) : 0;
@@ -829,6 +838,12 @@
     }
     const rageIncome = rage, firstAbilityPart = parts.length, spentOn = [];
     let gcdUsed = 0;
+    if (spearRage) {
+      const uses = cooldownUses(ctx, spear.cdMs);
+      gcdUsed += 1.5 * uses;
+      dps += spear.expected * uses;
+      parts.push({ name: "Spearing Strike (on cooldown, for its rage)", dps: spear.expected * uses, spell: "Spearing Strike", perSec: uses });
+    }
     const own = ownSunder(ctx);
     if (own) {
       rage = Math.max(0, rage - own.ragePerSec);
@@ -2377,16 +2392,17 @@
     const setCost = ofBaseMana ? (rank.costPct * ((rules.baseMana[ctx.cls.token] || [])[ctx.level - 1] || 0)) / 100 : rank.cost;
     const costRaw = Math.max(0, (setCost + mods.flat(14)) * (1 + mods.pct(14) / 100) * (1 + schoolCost / 100));
     const cost = rank.powerType === 1 ? costRaw / 10 : costRaw;
-    const heal = r.heal * (1 + mods.pct(0) / 100) * (1 + mods.pct(8) / 100);
+    const heal = r.heal * (1 + mods.pct(0) / 100) * (1 + mods.pct(8) / 100) * (1 + S.tal.healPct / 100);
     const healCritMult = 1 + 0.5 * (1 + sum(S.tal.healCrit.filter((h) => h.school & (rank.school || 1)).map((h) => h.value)) / 100);
     const amp = (rank.effects.find((e) => e.amp) || {}).amp;
     const perRage = amp && avg ? amp * 10 * dmgMult * mit * (expected / avg) : 0;
+    const rageGain = ((rank.effects.find((e) => e.effect === 30 && e.misc === 1 && e.target === 1) || {}).base || 0) / 10;
     const stackMatch = /stacks up to (\d+) times/.exec(rank.desc || "");
     const perStack = /plus (\d+)% weapon damage per existing application/.exec(rank.desc || "");
     const stack = stackMatch && r.dot ? { max: +stackMatch[1],
       weaponHit: perStack && S.mh ? (+perStack[1] / 100) * rawSwing(S, S.mh) * dmgMult : 0, weaponPct: perStack ? +perStack[1] : 0 } : null;
     return {
-      perRage, hits: r.hits, stack, critMult, bothHands,
+      perRage, rageGain, hits: r.hits, stack, critMult, bothHands,
       ...base, rank, kind: r.kind, school: rank.school, dmin, dmax, avg, critAvg: avg * critMult, dot, ticks: r.ticks,
       heal, healCrit: heal * healCritMult, healCritMult, critChance: Math.min(100, critChance), miss, dodge: t.dodge, parry: t.parry, expected,
       castMs, channelMs, cdMs, cost, costPct: rank.cost || ofBaseMana ? 0 : rank.costPct, powerType: rank.powerType,
