@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-16T04:10:27.000Z",
+  "updated": "2026-12-16T20:52:52.000Z",
   "realm": null,
   "events": [
     {
@@ -22,14 +22,6 @@ window.KG_INGAME = {
       "title": "10m Barrows Deep w/ Grim!",
       "date": "2026-12-15",
       "time": "20:00",
-      "hours": 2,
-      "pillar": "hearth",
-      "source": "game"
-    },
-    {
-      "title": "Hyjal Trash BOE farm",
-      "date": "2026-12-16",
-      "time": "20:10",
       "hours": 2,
       "pillar": "hearth",
       "source": "game"
