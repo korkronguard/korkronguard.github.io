@@ -1,15 +1,7 @@
 window.KG_INGAME = {
-  "updated": "2026-12-16T00:25:12.000Z",
+  "updated": "2026-12-16T04:10:27.000Z",
   "realm": null,
   "events": [
-    {
-      "title": "Call to Arms: Darkspear Islands",
-      "date": "2026-12-08",
-      "endDate": "2026-12-15",
-      "pillar": "server",
-      "notes": "The battle at Darkspear Islands is heating up. Join up and prove your might!",
-      "source": "game"
-    },
     {
       "title": "Feast of Winter Veil",
       "date": "2026-12-15",
