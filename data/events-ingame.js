@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-15T08:05:04.000Z",
+  "updated": "2026-12-16T00:25:12.000Z",
   "realm": null,
   "events": [
     {
@@ -8,14 +8,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-15",
       "pillar": "server",
       "notes": "The battle at Darkspear Islands is heating up. Join up and prove your might!",
-      "source": "game"
-    },
-    {
-      "title": "10 Barrows Trash Farm",
-      "date": "2026-12-14",
-      "time": "20:10",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
