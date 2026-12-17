@@ -19,14 +19,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "10m Barrows Deep w/ Grim!",
-      "date": "2026-12-15",
-      "time": "20:00",
-      "hours": 2,
-      "pillar": "hearth",
-      "source": "game"
-    },
-    {
       "title": "20m Hyjal",
       "date": "2026-12-18",
       "time": "22:10",
