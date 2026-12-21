@@ -19,13 +19,6 @@ window.KG_INGAME = {
       "source": "game"
     },
     {
-      "title": "Stranglethorn Fishing Extravaganza",
-      "date": "2026-12-20",
-      "pillar": "server",
-      "notes": "A fishing tournament, held along the coasts of Stranglethorn Vale. Catch as many tastyfish as you can! Will you be the master fisherman who catches forty fish first and wins the grand prize?",
-      "source": "game"
-    },
-    {
       "title": "Call to Arms: Warsong Gulch",
       "date": "2026-12-22",
       "endDate": "2026-12-29",
