@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-20T03:13:08.000Z",
+  "updated": "2026-12-20T04:45:56.000Z",
   "realm": null,
   "events": [
     {
@@ -16,14 +16,6 @@ window.KG_INGAME = {
       "endDate": "2026-12-22",
       "pillar": "server",
       "notes": "The battle for Arathi Basin grows intense. Greater honor is given to those who pledge sword to their liege and battle in Arathi.",
-      "source": "game"
-    },
-    {
-      "title": "Guild Onyxia Round 2 - FIGHT!",
-      "date": "2026-12-19",
-      "time": "22:10",
-      "hours": 2,
-      "pillar": "hearth",
       "source": "game"
     },
     {
