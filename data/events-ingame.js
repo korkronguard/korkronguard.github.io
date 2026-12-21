@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-20T04:45:56.000Z",
+  "updated": "2026-12-21T20:22:33.000Z",
   "realm": null,
   "events": [
     {
@@ -24,6 +24,22 @@ window.KG_INGAME = {
       "endDate": "2026-12-29",
       "pillar": "server",
       "notes": "The battle for Warsong Gulch grows intense. Greater honor is given to those who pledge sword to their liege and battle in the Gulch.",
+      "source": "game"
+    },
+    {
+      "title": "20m Hyjal Summit",
+      "date": "2026-12-25",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "Onyxia Round 3",
+      "date": "2026-12-26",
+      "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
       "source": "game"
     },
     {
