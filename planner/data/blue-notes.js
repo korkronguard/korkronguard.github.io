@@ -1,5 +1,11 @@
 window.KP = window.KP || {};
 KP.blueNotes = [
+  { post: 31361305, update: "b865630d0a", cls: "WARRIOR", text: "Enrage: Blizzard fixed its bonus after a critical strike against you on December 16. It now gives the full 5, 10, 15, 20 or 25% more Physical damage by rank, and the tooltip shows those numbers." },
+  { post: 31387334, update: "b865630d0a", cls: "WARRIOR", text: "Iron Will now really shortens Stun and Fear effects on you; before December 18 it didn't. Its tooltip reads as before." },
+  { post: 31374554, update: "b865630d0a", cls: "MAGE", text: "Arcane Wrath now gains from Arcane Subtlety and the Gnome racial Eureka!, and Counterspell from Arcane Subtlety. Their tooltips read as before." },
+  { post: 31374554, update: "b865630d0a", cls: "WARLOCK", text: "Rain of Fire's channel no longer speeds up with Haste." },
+  { post: 31374554, update: "b865630d0a", cls: "DRUID", text: "Leader of the Pack and Moonkin Aura no longer stack with the Camp Chair's camping buff." },
+  { post: 31387334, update: "b865630d0a", text: "The Tier 1 sets' 4-piece bonus of 36 Attack Power against one kind of enemy now raises ranged Attack Power too. The tooltips read as before: that's the \"Numbers changed\" on those six sets." },
   { post: 31343771, update: "75cd4ccc26", cls: "WARRIOR", text: "Enrage: a critical strike against you now always triggers it, for 5, 10, 15, 20 or 25% more Physical damage by rank for 12 seconds. The tooltip shows \"?\" for that number. A weaker Enrage replaces a stronger one only in its last 3 seconds." },
   { post: 31343771, update: "75cd4ccc26", cls: "PRIEST", text: "Power Word: Shield now gains from Power Infusion, as heals do." },
   { post: 31343771, update: "75cd4ccc26", cls: "SHAMAN", text: "Riptide now heals once as soon as it lands, and each tick gains 20% of your spell power (was 10%). Its tooltip shows neither." },
