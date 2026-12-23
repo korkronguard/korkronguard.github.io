@@ -2553,7 +2553,7 @@
   const mobDps = (L) => Math.max(Math.min(L - 4, 21), 0.014 * L * L + 0.35 * L);
   const MOB_SWING = 2;
   const BOSS_SWING = [[32, 2.9], [60, 7.6]];
-  const RAID_BOSS = { level: 63, swing: 4940 };
+  const RAID_BOSS = { level: 63, swing: 3500 };
   function bossSwing(L) {
     if (L >= RAID_BOSS.level) return RAID_BOSS.swing;
     const [[l0, r0], [l1, r1]] = BOSS_SWING;
