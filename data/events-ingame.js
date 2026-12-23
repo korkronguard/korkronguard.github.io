@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-21T20:22:33.000Z",
+  "updated": "2026-12-23T02:12:12.000Z",
   "realm": null,
   "events": [
     {
@@ -8,14 +8,6 @@ window.KG_INGAME = {
       "endDate": "2027-01-02",
       "pillar": "server",
       "notes": "Greatfather Winter is visiting the cities of Ironforge and Orgrimmar, courtesy of Smokywood Pastures. And throughout Azeroth, it is the season to be jolly!",
-      "source": "game"
-    },
-    {
-      "title": "Call to Arms: Arathi Basin",
-      "date": "2026-12-15",
-      "endDate": "2026-12-22",
-      "pillar": "server",
-      "notes": "The battle for Arathi Basin grows intense. Greater honor is given to those who pledge sword to their liege and battle in Arathi.",
       "source": "game"
     },
     {
