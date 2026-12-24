@@ -1,5 +1,5 @@
 window.KG_INGAME = {
-  "updated": "2026-12-23T02:12:12.000Z",
+  "updated": "2026-12-24T01:49:14.000Z",
   "realm": null,
   "events": [
     {
@@ -30,6 +30,14 @@ window.KG_INGAME = {
       "title": "Onyxia Round 3",
       "date": "2026-12-26",
       "time": "22:10",
+      "hours": 2,
+      "pillar": "hearth",
+      "source": "game"
+    },
+    {
+      "title": "10 Barrows Deep - After Onyxia",
+      "date": "2026-12-26",
+      "time": "23:10",
       "hours": 2,
       "pillar": "hearth",
       "source": "game"
