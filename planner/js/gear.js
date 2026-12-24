@@ -64,6 +64,7 @@
   let view = "talents";
   let pickSlot = null;
   let usable = [];
+  let score = null;
   let gainCache = null;
   let gainBase = 0;
   const chosen = {};
@@ -315,7 +316,8 @@
     for (const it of items.values()) if (!whyNot(it, slotKey)) usable.push(it);
     usable.sort((a, b) => b.ilvl - a.ilvl || b.quality - a.quality || a.name.localeCompare(b.name));
     gainCache = new Map();
-    gainBase = app.scoreWith ? app.scoreWith(slotKey, items.get(gear[slotKey]) || null) : 0;
+    score = app.scorer ? app.scorer() : null;
+    gainBase = score ? score(slotKey, items.get(gear[slotKey]) || null) : 0;
     renderPicker();
     $("picker").showModal();
     $("tooltip").hidden = true;
@@ -334,7 +336,7 @@
 
   function gainOf(it) {
     let g = gainCache.get(it.id);
-    if (g == null) { g = app.scoreWith(pickSlot, it) - gainBase; gainCache.set(it.id, g); }
+    if (g == null) { g = score(pickSlot, it) - gainBase; gainCache.set(it.id, g); }
     return g;
   }
 
@@ -408,7 +410,7 @@
     const list = matches.filter((it) => passes(it));
     renderFilters(rows, matches, passes);
     const filtered = words.length || rows.some((r) => r.on.size);
-    const byGain = $("pickerSortBy").value === "gain" && app.scoreWith;
+    const byGain = $("pickerSortBy").value === "gain" && score;
     const pool = byGain ? list.slice(0, 600) : list.slice(0, 200);
     if (byGain) pool.sort((a, b) => gainOf(b) - gainOf(a));
     const ul = $("pickerList");
@@ -426,7 +428,7 @@
           `${it.src ? " · " + SOURCE_NAMES[it.src] : ""}${it.forever ? " · Forever" : ""}`),
         el("span", "ssub", statSummary(it)));
       b.append(ic, text);
-      if (app.scoreWith) {
+      if (score) {
         const g = gainOf(it);
         const cls = Math.abs(g) < 0.05 ? "same" : g > 0 ? "up" : "down";
         const gain = el("span", "gain " + cls, (cls === "same" ? "±0" : `${g > 0 ? "+" : ""}${g.toFixed(1)} dps`) +
@@ -492,7 +494,10 @@
     if (bisCtx) Object.assign(c, bisCtx);
     return c;
   }
-  const withFightOf = (g, role, fn) => withCtx({ ...(bisCtx || {}), fightSec: KP.calc.compute(gearCtx(g, role)).fightSec }, fn);
+  const withFightOf = (g, role, fn) => {
+    const R = KP.calc.compute(gearCtx(g, role));
+    return withCtx({ ...(bisCtx || {}), fightSec: R.fightSec, ...KP.calc.keptDemon(R) }, fn);
+  };
 
   const FLOOR_COST = 0.05, FLOOR_FIRM = 1;
   let floorCost = FLOOR_COST;

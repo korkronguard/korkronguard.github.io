@@ -127,11 +127,14 @@
   };
   const sum = (a) => a.reduce((x, y) => x + y, 0);
 
-  app.scoreWith = (slotKey, item) => {
+  app.scorer = () => {
     const c = ctx();
-    const others = c.worn.filter((w) => w.slot !== slotKey && !(item && item.inv === 17 && w.slot === "offHand"));
-    const worn = item ? [...others, { slot: slotKey, item }] : others;
-    return KP.calc.compute({ ...c, worn }).rotation.dps;
+    const kept = KP.calc.keptDemon(KP.calc.compute(c));
+    return (slotKey, item) => {
+      const others = c.worn.filter((w) => w.slot !== slotKey && !(item && item.inv === 17 && w.slot === "offHand"));
+      const worn = item ? [...others, { slot: slotKey, item }] : others;
+      return KP.calc.compute({ ...c, ...kept, worn }).rotation.dps;
+    };
   };
   app.score = () => KP.calc.compute(ctx()).rotation.dps;
 

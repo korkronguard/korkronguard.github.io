@@ -379,7 +379,16 @@
     const sacrifice = text("Demonic Sacrifice") && SACRIFICE[ctx.sacrifice];
     if (sacrifice && (m = sacrifice.re.exec(text("Demonic Sacrifice")))) {
       out.dmgPct.push({ school: sacrifice.school, value: +m[1], name: "Demonic Sacrifice" });
-      out.lines.push({ name: "Demonic Sacrifice", text: `+${m[1]}% ${sacrifice.what} damage (${sacrifice.demon} sacrificed: the better of the two for this build)` });
+      out.lines.push({ name: "Demonic Sacrifice", text: `+${m[1]}% ${sacrifice.what} damage (${sacrifice.demon} sacrificed: what adds the most for this build)` });
+    }
+    const demon = DEMONS[ctx.demon];
+    if (demon && demon.mastery && (m = demon.mastery.exec(text("Master Demonologist")))) {
+      out.dmgPct.push({ school: demon.school, value: +m[1], name: "Master Demonologist" });
+      out.lines.push({ name: "Master Demonologist", text: `+${m[1]}% ${SCHOOL_NAMES[demon.school]} damage for you and your ${demon.name}` });
+    }
+    if (demon && (m = /both the Demon and the master will inflict (\d+)% more damage/.exec(text("Soul Link")))) {
+      out.dmgPct.push({ school: 127, value: +m[1], name: "Soul Link" });
+      out.lines.push({ name: "Soul Link", text: `+${m[1]}% damage for you and your ${demon.name}` });
     }
     if (ctx.tank && (m = /all damage taken is reduced by (\d+)%/.exec(text("Improved Righteous Fury")))) {
       out.damageTaken -= +m[1];
@@ -679,6 +688,9 @@
         out.sp += attr.spirit * m[2] / 100;
       }
       if ((m = /Armor by an amount equal to (\d+)% of your Intellect/.exec(d))) out.armor += attr.intellect * m[1] / 100;
+      if (DEMONS[ctx.demon] && (m = /your spell damage and your Demon pet's spell damage by up to (\d+)% of your level/.exec(d))) {
+        out.sp += (ctx.level * m[1]) / 100;
+      }
     });
     return out;
   }
@@ -1532,10 +1544,13 @@
     return { hps, parts: parts.filter((p) => p.dps > 0.05), note };
   }
 
-  function talentNumber(ctx, name, re) {
+  function learnedMatch(ctx, name, re) {
     const i = ctx.flat.findIndex((t) => t.name === name);
     const r = i >= 0 ? ctx.ranks[i] : 0;
-    const m = r && re.exec(ctx.flat[i].desc[r - 1] || "");
+    return r ? re.exec(ctx.flat[i].desc[r - 1] || "") : null;
+  }
+  function talentNumber(ctx, name, re) {
+    const m = learnedMatch(ctx, name, re);
     return m ? parseFloat(m[1]) : 0;
   }
   const bookRank = (token, name, level) => {
@@ -1988,6 +2003,95 @@
     const scale = (1 - mitigation(ctx, { tal: { armorIgnore: 0 } })) * (1 + wrathBonus) *
       (1 + talentNumber(ctx, "Unleashed Fury", /by (\d+)%/) / 100) * (1 + talentNumber(ctx, "Focused Fire", /by (\d+)%/) / 100);
     return { melee: petRawDps(ctx.level, S.rap) * perSwing * (1 + frenzy) * scale, bite: petBiteDps(ctx) * perBite * scale };
+  }
+
+  const DEMON_SP_SHARE = 0.1;
+  const DEMON_SPEED = 2;
+  const DEMON_CRIT = 10;
+  const DEMON_SWING = {
+    voidwalker: { at60: 52, points: { 12: 7.83, 13: 9.19, 14: 9.25, 15: 10.05, 16: 10.62, 17: 11.39, 18: 12.1, 19: 12.9, 20: 13.62,
+      21: 14.24, 23: 15.96, 24: 16.95, 27: 19.78, 28: 20.51, 29: 21.27, 30: 21.97, 31: 26.96, 32: 27.78, 33: 28.58, 34: 29.42,
+      35: 30.15, 36: 31.49, 37: 25.93, 38: 27.57 } },
+    succubus: { at60: 137, points: { 25: 44.92, 26: 47.33, 58: 133 } },
+    felhunter: { at60: 102, points: { 58: 99 } },
+  };
+  const DEMONS = {
+    imp: { name: "Imp", summon: "Summon Imp", spell: "Firebolt", label: "Imp's Firebolt", school: 4,
+      improved: ["Improved Imp", /Firebolt spell by (\d+)%/], mastery: /Imp - Increases Fire damage done by (\d+)%/ },
+    voidwalker: { name: "Voidwalker", summon: "Summon Voidwalker" },
+    succubus: { name: "Succubus", summon: "Summon Succubus", spell: "Lash of Pain", label: "Succubus' Lash of Pain", school: 32,
+      improved: ["Improved Sayaad", /Lash of Pain and Soothing Kiss spells by (\d+)%/],
+      mastery: /Succubus\/Incubus - Increases Shadow damage done by (\d+)%/ },
+    felhunter: { name: "Felhunter", summon: "Summon Felhunter" },
+  };
+  function demonSwing(kind, level) {
+    const d = DEMON_SWING[kind];
+    return d ? byLevel(d.points, level, d.at60, (first) => (d.points[first] * level) / first) : 0;
+  }
+  function demonOptions(ctx) {
+    const known = Object.keys(DEMONS).filter((k) => bookRank("WARLOCK", DEMONS[k].summon, ctx.level));
+    const keep = ctx.demons ? known.filter((k) => ctx.demons.includes(k)) : known;
+    const named = SACRIFICE[ctx.sacrifice] && learnedTalent(ctx, "Demonic Sacrifice");
+    const options = named ? [] : keep.map((demon) => ({ demon, sacrifice: null }));
+    const sacrifices = named ? [ctx.sacrifice] : ctx.sacrifice === "none" || !learnedTalent(ctx, "Demonic Sacrifice") ? [] :
+      Object.keys(SACRIFICE).filter((k) => known.includes(k));
+    const pact = learnedTalent(ctx, "Demonic Pact");
+    for (const sacrifice of sacrifices) {
+      options.push({ demon: null, sacrifice });
+      if (pact) for (const demon of keep.filter((k) => k !== sacrifice)) options.push({ demon, sacrifice });
+    }
+    return options.length ? options : [{ demon: null, sacrifice: null }];
+  }
+  function demonDamage(ctx, S) {
+    const D = DEMONS[ctx.demon];
+    const d = Math.max(0, Math.min(3, ctx.target.diff));
+    const mult = (1 + talentNumber(ctx, "Unholy Power", /pets by (\d+)%/) / 100) *
+      (1 + talentNumber(ctx, "Soul Link", /inflict (\d+)% more damage/) / 100);
+    const parts = [], attacks = [];
+    const swing = demonSwing(ctx.demon, ctx.level);
+    if (swing) {
+      const t = table(ctx, { hit: 0, expertise: 0 }, "melee");
+      const glance = GLANCE_CHANCE[d];
+      const crit = Math.max(0, DEMON_CRIT - critSuppression(ctx));
+      const perSwing = (100 - t.miss - t.dodge - t.parry - glance - crit + crit * 2 + glance * GLANCE_DAMAGE[d]) / 100;
+      const armor = 1 - mitigation(ctx, { tal: { armorIgnore: 0 } });
+      parts.push({ name: D.name, dps: (swing * perSwing * mult * armor) / DEMON_SPEED, spell: D.name, kind: "demon" });
+      attacks.push({ perSec: 1 / DEMON_SPEED, landed: (100 - t.miss - t.dodge - t.parry) / 100 });
+    }
+    const rank = D.spell && rules.demonSpells[D.spell].findLast((r) => r.level <= ctx.level);
+    if (rank) {
+      const grown = rank.base + rank.perLevel * (Math.min(ctx.level, rank.maxLevel || ctx.level) - rank.level);
+      const sp = DEMON_SP_SHARE * spellPowerFor(S, D.school) + (ctx.level * talentNumber(ctx, "Demonic Knowledge", /by up to (\d+)% of your level/)) / 100;
+      const each = (grown + rank.coef * sp) * (1 + talentNumber(ctx, D.improved[0], D.improved[1]) / 100) *
+        (1 + talentNumber(ctx, "Master Demonologist", D.mastery) / 100) * mult;
+      const every = Math.max(rank.castMs, rank.cdMs) / 1000;
+      parts.push({ name: D.label, dps: (each * (1 - SPELL_MISS[d] / 100) * (1 + DEMON_CRIT / 200)) / every, spell: D.spell, school: D.school, kind: "demon" });
+      attacks.push({ perSec: 1 / every, landed: 1 - SPELL_MISS[d] / 100 });
+    }
+    return { parts, attacks, mult, dps: sum(parts.map((p) => p.dps)) };
+  }
+
+  const BRAND = /brands the target for (\d+) sec\. Your pet's next (\d+) attacks against the target deal \((\d+) \+ ([\d.]+)% of the higher of Fire and Shadow Spell Power\) to \((\d+) \+/;
+  function demonicBrand(ctx, S, demon, list, rot) {
+    const m = learnedMatch(ctx, "Demonic Brand", BRAND);
+    const searing = list.find((a) => a.name === "Searing Pain" && !a.locked);
+    const fill = rot.parts.find((p) => p.kind === "filler");
+    const filler = fill && list.find((a) => a.name === fill.spell);
+    if (!m || !searing || !filler || !demon.attacks.length) return null;
+    const [durSec, charges, low, share, high] = m.slice(1).map(Number);
+    const D = DEMONS[ctx.demon];
+    const school = ctx.demon === "imp" ? 4 : 32;
+    const mastery = D.school === school ? talentNumber(ctx, "Master Demonologist", D.mastery) : 0;
+    const each = ((low + high) / 2 + (share / 100) * Math.max(spellPowerFor(S, 4), spellPowerFor(S, 32))) * demon.mult *
+      (1 + mastery / 100) * (1 + DEMON_CRIT / 200);
+    const perSec = sum(demon.attacks.map((a) => a.perSec));
+    const landed = sum(demon.attacks.map((a) => a.perSec * a.landed)) / perSec;
+    const brandDps = (Math.min(charges, perSec * durSec) * landed * each) / durSec;
+    const castShare = searing.castMs / 1000 / durSec;
+    const lost = Math.min(fill.dps, castShare * (filler.expected / (filler.castMs / 1000)));
+    const searingDps = searing.expected / durSec;
+    if (brandDps + searingDps <= lost) return null;
+    return { brandDps, searingDps, lost, fill, school, durSec, charges };
   }
 
   function hunterRotation(ctx, S, white, byName) {
@@ -2455,9 +2559,13 @@
       }
       return best;
     }
-    if (ctx.sacrifice == null && learnedTalent(ctx, "Demonic Sacrifice")) {
-      const [imp, succubus] = Object.keys(SACRIFICE).map((s) => { const R = compute({ ...ctx, sacrifice: s }); return { ...R, played: { ...R.played, sacrifice: s } }; });
-      return dps(imp) >= dps(succubus) ? imp : succubus;
+    if (ctx.cls.token === "WARLOCK" && ctx.demon === undefined) {
+      let best = null;
+      for (const o of demonOptions(ctx)) {
+        const R = compute({ ...ctx, ...o });
+        if (!best || dps(R) > dps(best)) best = { ...R, played: { ...R.played, ...o } };
+      }
+      return best;
     }
     if (ctx.shadowAndFlame == null && learnedTalent(ctx, "Shadow and Flame")) {
       const [on, off] = [true, false].map((v) => { const R = compute({ ...ctx, shadowAndFlame: v }); return { ...R, played: { ...R.played, shadowAndFlame: v } }; });
@@ -2476,8 +2584,32 @@
     if (rot) {
       drainOnHits(S, rot);
       rot.threat = threatOf(ctx, S, rot);
+      if (DEMONS[ctx.demon]) addDemon(ctx, S, rot, list);
     }
     return { S, white, abilities: list, rotation: rot, healing };
+  }
+
+  const keptDemon = ({ played }) => (played && "demon" in played ? { demon: played.demon, sacrifice: played.sacrifice } : {});
+
+  function addDemon(ctx, S, rot, list) {
+    const demon = demonDamage(ctx, S);
+    rot.parts.push(...demon.parts);
+    rot.dps += demon.dps;
+    const brand = demonicBrand(ctx, S, demon, list, rot);
+    if (brand) {
+      brand.fill.dps -= brand.lost;
+      rot.parts.push({ name: "Demonic Brand", dps: brand.brandDps, spell: "Demonic Brand", school: brand.school, kind: "demon" },
+        { name: "Searing Pain (for Demonic Brand)", dps: brand.searingDps, spell: "Searing Pain", school: 4, kind: "brand" });
+      rot.dps += brand.brandDps + brand.searingDps - brand.lost;
+      rot.note = `${rot.note || ""} Demonic Brand: a Searing Pain every ${brand.durSec} sec, cast instead of ${brand.fill.spell}, ` +
+        `brands the target for your demon's next ${brand.charges} attacks.`;
+    }
+    const D = DEMONS[ctx.demon];
+    rot.note = `${rot.note || ""} Your ${D.name} counts: ` + [
+      DEMON_SWING[ctx.demon] && `its swings every ${DEMON_SPEED} sec (measured on a guild Warlock's demons to level 38 and in the guild's raid logs at 58 to 60)`,
+      D.spell && `${D.spell} as often as it can, at the best rank for its level (game files), with ${DEMON_SP_SHARE * 100}% of your spell power ` +
+        "(Demonic Knowledge's added) and no hit (the raid logs)",
+    ].filter(Boolean).join(", and ") + `; it crits ${DEMON_CRIT}% of the time.`;
   }
 
   const DRAIN_HIT_SEC = 1.5;
@@ -3142,7 +3274,7 @@
     return out;
   }
 
-  KP.calc = { compute, stats, talentEffects, estimateBase, hunterStyle, hitCaps, manaInfo, abilityResults, mitigation, FORMS, ehp,
+  KP.calc = { compute, keptDemon, stats, talentEffects, estimateBase, hunterStyle, hitCaps, manaInfo, abilityResults, mitigation, FORMS, ehp,
     STANCE_FORM, inMask, warriorStance, formulas, spiritRegenOf, petRawDps, rageConversion, rageFromDamage, bareStat, agiPerCrit, wearableFrom, wearableTogether, rockbiterAp, talentOpensAt, dungeonMana, swingOutcomes, avoidance, mobDps, mobHealth, eliteHealth, mobArmor, mobTargets, ownSunder, meleeTaken, simRules, TANK_MIX, tankScore, tankFloors, tankFloorShort, statProbe, weaponProbe,
     AURA_KEYS, auraParts, statWeights, statScan, statTurns, statList };
 })();

@@ -45,6 +45,7 @@
   }
 
   const HEAL_TREES = { PALADIN: [0], PRIEST: [0, 1], DRUID: [2], SHAMAN: [2] };
+  const DEMON_NAMES = { imp: "Imp", voidwalker: "Voidwalker", succubus: "Succubus", felhunter: "Felhunter" };
   function autoRole(token, treePts) {
     const trees = HEAL_TREES[token];
     if (!trees) return "dps";
@@ -1313,19 +1314,21 @@
     const armor = ["Demon Armor", "Demon Skin"].find((n) => c.has(n));
     if (armor) L.add(armor, { tag: "Keep up", text: "Armor and health regeneration." });
     const sacrificed = (c.R.S.tal.dmgPct || []).find((d) => d.name === "Demonic Sacrifice");
+    const demonOut = DEMON_NAMES[(c.R.played || {}).demon];
     const md = numbersIn(talentText(c, "Master Demonologist"), /Imp - Increases Fire damage done by (\d+)%[\s\S]*?Succubus\/Incubus - Increases Shadow damage done by (\d+)%/);
     if (sacrificed) {
       const imp = sacrificed.school === 32;
       L.add("Demonic Sacrifice", { tag: "Before the fight",
-        text: `Summon ${imp ? "the Imp" : "the Succubus"} and sacrifice it.` + (c.talent["Demonic Pact"] ? " Demonic Pact: you can summon a different demon afterwards." : ""),
-        facts: [`+${fmt(sacrificed.value)}% ${imp ? "Shadow" : "Fire"} damage for 2 hours (game data); the estimate tried both demons and this one does more for you`,
-          md && c.talent["Demonic Pact"] ? `Master Demonologist with the next demon out: the Succubus +${md[1]}% Shadow, the Imp +${md[0]}% Fire damage (game data)` : null] });
-    } else if (c.talent["Master Demonologist"]) {
-      const fill = parts.find((p) => p.kind === "filler");
-      const shadow = !fill || !A[fill.spell] || A[fill.spell].school !== 4;
-      L.add(shadow ? "Summon Succubus" : "Summon Imp", { tag: "Pet out", source: "theory",
-        text: "Keep your demon out: its attacks are part of your damage (the planner doesn't count them yet).",
-        facts: [md ? `Master Demonologist: +${shadow ? md[1] : md[0]}% ${shadow ? "Shadow" : "Fire"} damage for you and it, your ${fill ? fill.spell : "main spell"}'s school (game data)` : null] });
+        text: `Summon ${imp ? "the Imp" : "the Succubus"} and sacrifice it.` + (demonOut ? ` Then summon your ${demonOut}: Demonic Pact keeps the buff.` : ""),
+        facts: [`+${fmt(sacrificed.value)}% ${imp ? "Shadow" : "Fire"} damage for 2 hours (game data); the estimate tried keeping each demon and ` +
+          "sacrificing one, and this does the most for you"] });
+    }
+    if (demonOut) {
+      const demon = parts.filter((p) => p.kind === "demon");
+      const mastery = md && { Imp: `+${md[0]}% Fire`, Succubus: `+${md[1]}% Shadow` }[demonOut];
+      L.add(`Summon ${demonOut}`, { tag: "Pet out", text: `Keep your ${demonOut} out and attacking: its damage is part of the estimate.`,
+        facts: [`${fmt(demon.reduce((s, p) => s + p.dps, 0), 1)} damage a second in the estimate: ${demon.map((p) => `${p.name} ${fmt(p.dps, 1)}`).join(", ")}`,
+          mastery ? `Master Demonologist: ${mastery} damage for you and it (game data)` : null] });
     }
 
     L.section("Keep up", "One Bane and one Curse of yours per target (game data).");
