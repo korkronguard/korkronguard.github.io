@@ -217,8 +217,8 @@
       : path === "pvp"
         ? "PvP builds are for fighting players: world PvP while you level, battlegrounds at 60. They take the crowd control, " +
           "stuns and utility a PvE build skips. The planner's math can't measure a fight against a player (stuns, fears, " +
-          "kiting, burst, healing through it), so the PvP talents are picked from class knowledge, or follow Icy Veins' " +
-          "published PvP build where there is one, and each card says which. While leveling they come as soon as their row " +
+          "kiting, burst, healing through it), so the PvP talents are picked from class knowledge, or follow a well-known " +
+          "PvP build where there is one, and each card says which. While leveling they come as soon as their row " +
           "opens, and the leveling math orders the rest (you still quest); the numbers below are for questing."
         : "Dungeon builds are ready for groups while you level and end as the level 60 build for dungeons and raids. The " +
           "leveling order is measured in a dungeon pull at each level: the gear you'd have then, a mob a level above you that " +

@@ -3034,8 +3034,8 @@
     const perCritNumber = agiMeasured
       ? ["the Agility per 1% crit at your level", `measured: ${round(agiMeasured[agiLevels[0]], 1)} at level ${agiLevels[0]}, ` +
         `${round(agiMeasured[lastMeasured], 1)} at level ${lastMeasured}` + (lastMeasured < 60
-          ? `; above that a straight line to the original game's ${at60} at level 60 (an estimate there)` : ""), FROM.checked(`the owner's Warrior at levels ${agiLevels[0]} to ${lastMeasured}, ` +
-          "from its dodge, which weapon skill doesn't change, less the dodge its gear's Defense and dodge rating give (its crit gives the same; the game's own Agility tooltip at level " +
+          ? `; above that a straight line to the original game's ${at60} at level 60 (an estimate there)` : ""), FROM.checked(`the guild's Warriors at levels ${agiLevels[0]} to ${lastMeasured}, ` +
+          "from their dodge, which weapon skill doesn't change, less what their Defense skill, talents and dodge rating give (their crit gives the same; the game's own Agility tooltip at level " +
           "11 credits all of the crit to Agility)")]
       : ["the Agility per 1% crit at your level", `1% per ${at60} Agility at level 60; below 60, ${at60} × your level ÷ 60 ` +
         "(levels under 10 count as 10)", `${FROM.rule} at level 60; below it ${FROM.estimate}. Forever's own character sheet ` +
@@ -3055,7 +3055,7 @@
         text: "Agility ÷ the same Agility per 1% as crit (before dodge from gear and talents)",
         note: "The game's number also counts dodge from your gear, talents and Defense.",
         numbers: [["the same Agility per 1% as crit", "your class's dodge, like its crit, comes from Agility alone and at the " +
-          "same rate", FROM.checked(`the owner's Warrior: crit and dodge give the same Agility per 1% at levels ${agiLevels[0]} ` +
+          "same rate", FROM.checked(`the guild's Warriors: crit and dodge give the same Agility per 1% at levels ${agiLevels[0]} ` +
             `to ${lastMeasured}`)]] });
     }
     if (INT_PER_SPELL_CRIT[t]) {
@@ -3217,7 +3217,8 @@
         numbers: [
           [`${MELEE_PARRY[0]}%`, "parried by an enemy of your level", FROM.checked("a combat log: 4.7% of a Warrior's 1,376 white swings " +
             "at enemies near his level were parried")],
-          [`${MELEE_PARRY[3]}%`, "parried by a raid boss, 3 levels above you", FROM.rule],
+          [`${MELEE_PARRY[3]}%`, "parried by a raid boss, 3 levels above you", FROM.checked("combat logs: raid bosses parried 12.4% of " +
+            "1,392 attacks by a Warrior tanking them with 1.1% expertise, where this rule gives 12.9%")],
           [`${rules.ratings.expertise[59]} expertise rating = 1%`, "less dodged and less parried, at level 60",
             FROM.files("the combat rating table; a guild Shaman's character sheet read 15 rating as 1.5%")],
         ] });
@@ -3259,8 +3260,8 @@
       numbers: [
         [`${caps.melee}%`, `a boss 3 levels up makes ${caps.melee}% of your attacks miss, and each 1% of hit takes 1% off ` +
           "(the original game ignored the first 1% of hit from gear against it: Forever's tooltip and the guides don't)",
-          `Forever's own Hit Chance tooltip ("To never miss Raid Bosses: ${caps.melee}.00% Melee/Ranged, ${caps.dualWhite}.00% ` +
-          "Dual Wielding\"), not yet seen in a raid boss's combat log"],
+          "combat logs on Forever: 1.4% of 1,392 attacks at raid bosses by a Warrior with 6.9% hit missed, where this gives 1.1%; the game's " +
+          `own Hit Chance tooltip says so too ("To never miss Raid Bosses: ${caps.melee}.00% Melee/Ranged, ${caps.dualWhite}.00% Dual Wielding")`],
         [`${caps.dualWhite}%`, `dual wielding makes white hits miss ${DUAL_WIELD_MISS}% more often, and hit takes that off too`,
           FROM.checked("combat logs: 21.5% of 586 white swings by four dual wielders missed, 4.0% of 6,701 by players with one " +
             "weapon; that hit takes it off wasn't seen, nobody had the hit")],
